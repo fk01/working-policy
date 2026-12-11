@@ -1,5 +1,9 @@
 # Working Policy — changes by version
 
+## 2.4.2 (2026-12-11)
+- core §0 + WORKFLOW §11: auto-update — each dev task first checks the central repo version and installs a newer one as its own S PR; check failure never blocks
+- core §5 + WORKFLOW §5: web-artifacts-builder exception — a complex mockup tab may be a bundled React page embedded as a sandboxed iframe inside its own section; earlier tabs never rebuilt
+
 ## 2.4.1 (2026-12-11)
 - core §2: .claude/agents/* and .claude/settings.json count as policy files (S)
 - core §5, WORKFLOW §2 and §7: reviewer is read-only for real (tools Read, Grep, Glob); the review package carries the full diff text and the test output; missing test output = High
