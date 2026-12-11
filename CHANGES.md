@@ -1,5 +1,12 @@
 # Working Policy — changes by version
 
+## 2.8 (2026-12-11)
+- WORKFLOW §5 (new): real-app mockups — existing screens are captured from the real page (HTML, CSS, fonts, data) and changed on top; new screens live inside the captured app shell with the app's own CSS and realistic data
+- WORKFLOW §5: web-artifacts-builder tabs import the captured CSS/tokens and must match the real screen before changes
+- WORKFLOW §5: side-by-side check of real screen vs unchanged parts of the tab before showing it
+- WORKFLOW §5 (new): preview mode — on "preview" (or when real data/JS is needed) gate 1 is the branch preview instead of a tab; nothing merges before approval
+- core §6: gate 1 names both forms
+
 ## 2.7 (2026-12-11)
 - core §5: screenshots allowed for design critique only (agent looks itself; never saved, committed, uploaded or sent); everything else still needs the user's permission
 - WORKFLOW §6 (new): design critique — screenshot changed screens/mockup tabs and critique as designer + first-time user before the UX check; fix findings in the tab
