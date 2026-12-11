@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 2.5 (2026-12-11)
+- WORKFLOW §6 (new): UX check with the ui-ux-pro-max skill on every visible UI change before the PR; accessibility/touch failures = High; results never override the approved mockup
+- WORKFLOW §6: fallback checklist (10 items) when the skill is not available
+- WORKFLOW §1 + §3: capability check lists the skill; S and M self-validation include the UX check
+- core §6: merge condition — visible UI change needs no open High from the UX check
+
 ## 2.4.3 (2026-12-11)
 - WORKFLOW §5: web-artifacts-builder tab = separate bundle file in the same artifact, embedded via sandboxed `iframe src` (srcdoc only as fallback); user confirms it renders on a real device (verified on mobile)
 
