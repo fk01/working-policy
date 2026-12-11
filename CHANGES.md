@@ -1,5 +1,12 @@
 # Working Policy — changes by version
 
+## 3.0 (2026-12-11)
+- Simplified UI toolset: impeccable (design: critique, layout, distill, clarify, adapt, audit) + layout-grid (measure) + design/base.DESIGN.md (rules); ui-ux-pro-max and better-layout removed from the policy
+- WORKFLOW §5: one UI design loop — impeccable (agent picks the commands) → look (screenshot critique) → layout-grid measure → gate 1; the user never has to name a skill
+- WORKFLOW §6: UX check = layout-grid check_layout.py + impeccable audit for accessibility; same High list
+- WORKFLOW §1: capability check lists impeccable and layout-grid only
+- core §5: mockup line states the loop and that the agent picks skills
+
 ## 2.9 (2026-12-11)
 - New file design/base.DESIGN.md (installed into every repo, replaced on update): baseline design system inspired by apple.com/th — color roles, Thai-aware type scale, spacing on the layout-grid scale, shape/depth, components, Do/Don't
 - WORKFLOW §5 (new): design baseline — project DESIGN.md keeps only brand values and deviations; precedence layout-grid/a11y > project DESIGN.md > base > skill defaults; skill advice against the base is reported, not applied
