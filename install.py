@@ -4,7 +4,7 @@
     python3 /path/to/unzipped/install.py
 
 Idempotent: replaces only the marked policy block in CLAUDE.md (keeps Project facts /
-Project notes), replaces docs/WORKFLOW.md and .claude/agents/reviewer.md, merges
+Project notes), replaces docs/WORKFLOW.md, .claude/agents/reviewer.md and design/base.DESIGN.md, merges
 .claude/settings.json permissions without duplicates. Makes no git changes.
 """
 import json
@@ -41,7 +41,7 @@ def main() -> int:
     if not (ROOT / ".git").exists():
         print(f"ERROR: {ROOT} is not a git repo root. cd to the repo root first.")
         return 1
-    for rel in ("CLAUDE.policy-block.md", "docs/WORKFLOW.md", ".claude/agents/reviewer.md", ".claude/settings.json"):
+    for rel in ("CLAUDE.policy-block.md", "docs/WORKFLOW.md", ".claude/agents/reviewer.md", ".claude/settings.json", "design/base.DESIGN.md"):
         if not (SRC / rel).exists():
             print(f"ERROR: {rel} missing next to install.py")
             return 1
@@ -81,7 +81,7 @@ def main() -> int:
     write(claude, new)
 
     # 2. docs/WORKFLOW.md and 3. reviewer agent: whole-file replace
-    for rel in ("docs/WORKFLOW.md", ".claude/agents/reviewer.md"):
+    for rel in ("docs/WORKFLOW.md", ".claude/agents/reviewer.md", "design/base.DESIGN.md"):
         existed = (ROOT / rel).exists()
         write(ROOT / rel, read(SRC / rel))
         changes.append(f"{rel}: {'replaced' if existed else 'created'}")

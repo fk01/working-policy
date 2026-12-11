@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 2.9 (2026-12-11)
+- New file design/base.DESIGN.md (installed into every repo, replaced on update): baseline design system inspired by apple.com/th — color roles, Thai-aware type scale, spacing on the layout-grid scale, shape/depth, components, Do/Don't
+- WORKFLOW §5 (new): design baseline — project DESIGN.md keeps only brand values and deviations; precedence layout-grid/a11y > project DESIGN.md > base > skill defaults; skill advice against the base is reported, not applied
+- core §5: mockup line names the design baseline
+- install.py / INSTALL.md: install design/base.DESIGN.md
+
 ## 2.8 (2026-12-11)
 - WORKFLOW §5 (new): real-app mockups — existing screens are captured from the real page (HTML, CSS, fonts, data) and changed on top; new screens live inside the captured app shell with the app's own CSS and realistic data
 - WORKFLOW §5: web-artifacts-builder tabs import the captured CSS/tokens and must match the real screen before changes
