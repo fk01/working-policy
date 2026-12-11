@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 2.7 (2026-12-11)
+- core §5: screenshots allowed for design critique only (agent looks itself; never saved, committed, uploaded or sent); everything else still needs the user's permission
+- WORKFLOW §6 (new): design critique — screenshot changed screens/mockup tabs and critique as designer + first-time user before the UX check; fix findings in the tab
+- WORKFLOW §6: screenshot budget — ≤ 3 widths per screen, ≤ 15 per task, deleted after reading
+- WORKFLOW §5: design order now impeccable → design critique → ui-ux-pro-max → gate 1
+
 ## 2.6 (2026-12-11)
 - WORKFLOW §5 (new): design order for layout changes — impeccable lays out the mockup tab, ui-ux-pro-max checks it, Highs fixed, then gate 1; tweaks without layout change skip impeccable
 - WORKFLOW §5: conflict rule — ui-ux-pro-max wins on accessibility/touch, impeccable on the rest; neither overrides an approved tab
