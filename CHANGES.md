@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 2.6 (2026-12-11)
+- WORKFLOW §5 (new): design order for layout changes — impeccable lays out the mockup tab, ui-ux-pro-max checks it, Highs fixed, then gate 1; tweaks without layout change skip impeccable
+- WORKFLOW §5: conflict rule — ui-ux-pro-max wins on accessibility/touch, impeccable on the rest; neither overrides an approved tab
+- WORKFLOW §1: capability check lists impeccable with a manual fallback
+- core §5: mockup line names the impeccable → ui-ux-pro-max order
+
 ## 2.5 (2026-12-11)
 - WORKFLOW §6 (new): UX check with the ui-ux-pro-max skill on every visible UI change before the PR; accessibility/touch failures = High; results never override the approved mockup
 - WORKFLOW §6: fallback checklist (10 items) when the skill is not available
