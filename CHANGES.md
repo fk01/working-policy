@@ -1,5 +1,8 @@
 # Working Policy — changes by version
 
+## 2.4.3 (2026-12-11)
+- WORKFLOW §5: web-artifacts-builder tab = separate bundle file in the same artifact, embedded via sandboxed `iframe src` (srcdoc only as fallback); user confirms it renders on a real device (verified on mobile)
+
 ## 2.4.2 (2026-12-11)
 - core §0 + WORKFLOW §11: auto-update — each dev task first checks the central repo version and installs a newer one as its own S PR; check failure never blocks
 - core §5 + WORKFLOW §5: web-artifacts-builder exception — a complex mockup tab may be a bundled React page embedded as a sandboxed iframe inside its own section; earlier tabs never rebuilt
