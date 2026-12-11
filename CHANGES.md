@@ -1,0 +1,31 @@
+# Working Policy — changes by version
+
+## 2.4.1 (2026-12-11)
+- core §2: .claude/agents/* and .claude/settings.json count as policy files (S)
+- core §5, WORKFLOW §2 and §7: reviewer is read-only for real (tools Read, Grep, Glob); the review package carries the full diff text and the test output; missing test output = High
+- core §5: Lessons capped at 20 lines, "(global?)" tag for repo-independent lessons
+- WORKFLOW §3: review "via the reviewer (§2)"
+- WORKFLOW §10: branch-protection note, reviewer model check after the first review
+- settings.json: `git checkout -b` instead of `git checkout`; typecheck, playwright, gh run, gh pr list added; --force-with-lease denied
+- install.py + central repo github.com/fk01/working-policy replace the manual install steps
+
+## 2.4 (2026-12-11)
+- core §5: reviewer = read-only `reviewer` agent when supported (.claude/agents/reviewer.md)
+- core §5: Lessons rule (one line in Project notes per user correction)
+- WORKFLOW §1: capability check includes custom agents
+- WORKFLOW §10 (new): repo setup files (.claude/agents/reviewer.md, .claude/settings.json); old §10 is now §11
+
+## 2.3.1 (2026-12-10)
+- core §3: the agent never chooses a model or effort; everything follows the app's Models settings (Coordinator = implementation, Threads = review/analysis/escalation); search runs inline
+
+## 2.3 (2026-12-10)
+- core §3: Sonnet implements always; Opus only in Threads (review, L analysis, escalation)
+
+## 2.2.1 (2026-12-10)
+- core §5–§6: auto-merge when all merge conditions hold; no "M" needed; "hold" pauses a PR; production verified after merge, revert on breakage
+- Project facts: "Merge word: M" → "Merge: auto"
+
+## 2.2 / 2.1 (2026-12-10)
+- Thread = background run the agent opens; Execution Plan before every one
+- Mockup tab before every visible UI change; tabs numbered, "ใหม่" badge, per-tab CSS/JS isolation
+- Approval gates by work type, not tier; screenshot allowance 0; PR before preview; away mode; capability check with mandatory/optional and fallbacks; BEGIN/END markers in CLAUDE.md
