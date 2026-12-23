@@ -1,4 +1,4 @@
-# WORKFLOW v3.2 — read before any task that changes code, UI, config or docs
+# WORKFLOW v3.3 — read before any task that changes code, UI, config or docs
 
 ## 1. Session capability check (first step; result in one line of the Execution Plan)
 Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge.
@@ -8,7 +8,7 @@ Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom
 - Preview (visible UI change) — mandatory. No preview possible → Blocked at gate 2; fallback: the user tests the branch build on their device and answers "approve".
 - impeccable skill — the design skill (§5, §6). Missing → design by hand against design/base.DESIGN.md and the §6 fallback checklist; report "impeccable not available".
 - layout-grid skill — the measuring tool (§6). Missing → run the §6 fallback checklist by DOM/Playwright; report "layout-grid not available".
-- Browser/Playwright checks — optional. Missing → report "not verified" per skipped check.
+- Playwright (MCP or library) — mandatory for a change to logic or to a screen (automatic check, §6). No browser → fallback: the user tries the listed steps on the test site, which counts as the check. Other browser checks are optional; missing → report "not verified" per skipped check.
 - Git push / PR / merge — mandatory for hand-off. Missing → Blocked at that step with the commits ready.
 Missing optional capability → continue and report the limitation. Missing mandatory capability → status Blocked when that step is reached. Never skip mandatory testing, review or human approval because the tool is missing; a manual fallback must meet the same conditions as the original step; never simulate output.
 
@@ -18,7 +18,7 @@ Missing optional capability → continue and report the limitation. Missing mand
 - Reviewer = the `reviewer` agent (tools Read, Grep, Glob — it cannot edit files or run commands) when custom agents are supported; else a fresh Thread or subagent. Without either: Review Brief (§7) + the user opens a new chat with it.
 
 ## 3. Workflow by tier
-Standard order for every tier: mockup tab → gate 1 (visible UI change) → implement → self-validation → automated tests → independent review (M/L) → resolve blocking findings → commit & push → open PR → deploy & verify preview → UX/UI approval (visible UI change) → merge (core §6 conditions) → verify production → Completed.
+Standard order for every tier: mockup tab → gate 1 (visible UI change) → implement → self-validation → automated tests → independent review (M/L) → resolve blocking findings → commit & push → open PR → deploy & verify preview or test site (automatic check, §6) → UX/UI approval (visible UI change) → merge (core §6 conditions) → verify production → Completed.
 
 ### S
 1. Execution Plan in one line, all fields.
@@ -79,8 +79,14 @@ As M, plus:
 - UI technical checks via DOM, browser API or Playwright: visibility, position and size, overflow, navigation, user interaction, form validation, console errors, responsive breakpoints.
 - UX check — every visible UI change, before the PR: layout-grid `check_layout.py` on the changed screens at 375,768,1200 (overflow, off-scale spacing, crooked edges, uneven card heights, targets < 44px) plus impeccable `audit` for accessibility (contrast < 4.5:1, icon-only control without label, no visible focus). All of those = High: fix before merge. Everything else = Medium/Low in the report. Findings never widen scope or override the approved mockup; such a finding → report it, do not change it.
 - UX check fallback (skill not available): verify by DOM/Playwright the same High list (contrast 4.5:1 text / 3:1 large text and UI parts, touch targets ≥ 44×44px with ≥ 8px spacing, labels on icon-only controls and inputs, visible focus, no horizontal scroll at 375px, body text ≥ 16px, errors next to their field, loading feedback on async actions, reduced-motion respected, no emoji as icons) and report which skill was not available.
+- Automatic check on the test site — every change to logic or to a screen, before the user is asked to look and before merge. The agent runs it by itself, with the Playwright MCP when the session has it, else the Playwright library already installed:
+  1) Walk the changed flow from start to end as a real user would, on a phone and on a desktop width, plus one case that must fail (e.g. a wrong value). A feature with a switch: once on, once off.
+  2) Screenshot each changed step and look at it: layout, wrong or missing text, wrong state, wrong numbers. Also check for console errors and failed requests.
+  3) Fix what it finds and run the failed step again. Report which flows ran, the actual result and what was not checked.
+  - Made-up data only, on the test site (§8). None yet → the same check on the app running locally. Never on production, where only the read-only look after a release (§8) is allowed.
+  - It does not replace the automated tests, the independent review or the user's approval at gate 2.
 - Design critique (look before measuring) — every visible UI change and every mockup tab, before the UX check: screenshot each changed screen at 375px (plus 768 and 1200px when the layout changes) and critique it as a designer and as a first-time user: what looks wrong, crooked, muddy, cluttered or confusing; background bleeding through overlays; disabled states that look broken; placeholders styled like values; missing states (today, selected, empty, loading, error); dead space; content that tells the user nothing. List findings ordered by impact with a concrete fix each; fix them in the tab before the UX check. Findings that change scope or the approved design → report, do not change.
-- Screenshot budget for design critique: at most 3 widths per screen and 15 screenshots per task; read them, then delete them; never commit, upload, embed or send them. Over budget or any other purpose → ask the user. A session that cannot take screenshots → "design critique not done: no screenshots" in the report.
+- Screenshot budget: at most 3 widths per screen, 15 per task for design critique and 15 per task for the automatic check; read them, then delete them; never commit, upload, embed or send them. Over budget or any other purpose → ask the user. A session that cannot take screenshots → "design critique and automatic check not done: no screenshots" in the report.
 - Integrity: quote the command and the actual result; never infer a pass from reading code; failed test → fix and re-run; never hide a failure or known issue. Automated pass ≠ UX approval.
 
 ## 7. Independent review
@@ -94,7 +100,7 @@ As M, plus:
 - Order: commit & push → open PR → the platform builds the preview (e.g. Cloudflare Workers, Railway) → open the preview URL and confirm it responds → gate 2 if a visible UI changed → merge when every core §6 condition holds → confirm the production deploy succeeded (platform build status or the production URL responds) → Completion Report.
 - No preview possible → say so and why; §1 fallback. Never report a merge or a deployment as done without checking it.
 - Test site — a change to the running app is tried there before merge; S without a visible UI change may skip it.
-  - Apart from production: own URL, own database, own file storage, own secrets. Made-up data only, never a copy of real customers. It cannot send mail or messages to real people or take real payments. Closed to outsiders and hidden from search engines. Never one URL that switches between the real and the test database.
+  - Apart from production: own URL, own database, own file storage, own secrets. Customers and orders are made up, never a copy of real ones; public data (products, prices, photos) may be copied. It cannot send mail or messages to real people or take real payments. Closed to outsiders and hidden from search engines; the agent has its own way in (test login, test keys for bot checks), kept out of the repo. Never one URL that switches between the real and the test database.
   - A branch preview counts when it meets all of this. The URL goes in the Preview line of Project facts.
   - Free plan only: check the platform's limits and tell the user the cost before creating it; anything that can bill → ask first.
   - A migration runs on the test database first, then on production.

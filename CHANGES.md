@@ -1,5 +1,13 @@
 # Working Policy — changes by version
 
+## 3.3 (2026-12-23)
+- core §5 (new), WORKFLOW §6 (new): automatic check — the agent tries every change to logic or to a screen itself with Playwright (MCP or library) on the test site, with screenshots to check the UI, before the user looks and before merge
+- core §5: screenshots allowed for the automatic check too (was: design critique only); still never saved, committed or sent
+- core §6, WORKFLOW §3: merge condition and standard order name the automatic check
+- WORKFLOW §1: Playwright is mandatory for logic and screen changes (was: optional), with the user trying the steps as the fallback
+- WORKFLOW §6: screenshot budget — 15 per task for design critique and 15 for the automatic check
+- WORKFLOW §8: test site — public data (products, prices, photos) may be copied, customers and orders never; the agent has its own way in, kept out of the repo
+
 ## 3.2 (2026-12-23)
 - WORKFLOW §8 (new) + core §5: test site before production — own URL, database, storage and secrets, made-up data, no mail, messages or payments to real people, closed to outsiders, free plan only; none yet → ask once, and what to do until then
 - WORKFLOW §8 (new): a migration runs on the test database first
