@@ -1,4 +1,4 @@
-# WORKFLOW v3.4 — read before any task that changes code, UI, config or docs
+# WORKFLOW v3.5 — read before any task that changes code, UI, config or docs
 
 ## 1. Session capability check (first step; result in one line of the Execution Plan)
 Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge.
@@ -107,12 +107,12 @@ As M, plus:
   - None yet → ask once whether to set one up, as its own task. Until then: try it locally with made-up data, release new features switched off, and write "not tried on a test site" in the report. Never use production data to try things out.
 - Safe release — update during the day without closing the system. Scale it to the change:
   - Every release: know the way back before merge (which version, by which step). A plain revert is enough for S and for repos with no real users yet; no extra work or PR text needed.
-  - New user-facing feature, or risky change (tier L, or any risk touchpoint in core §2) that real users will meet: add one `Release:` line to the PR: who gets it first · for how long · what is watched · the way back. Use all three, each for its own job; one that does not fit → say which and why in the `Release:` line:
+  - New user-facing feature, or risky change (tier L, or any risk touchpoint in core §2) that real users will meet: add one `Release:` line to the PR: who tries it on the test site before it opens · what is watched after · the way back. Use both, each for its own job; one that does not fit → say which and why in the `Release:` line:
     1) Feature flag — every new feature gets its own switch, so only the broken one is turned off and the rest keeps working. New features start off. Not for bug or security fixes, copy or styling. The switch works in production without a new deploy, and the server enforces it, not only the screen. When off, users see in plain words that it is unavailable and what to do instead.
-    2) Canary — a small group first, the rest stay on the old version. Split by a unit that works together (branch, team, customer), not by random users, when they share screens or data. Watch errors and the main flow, then open to everyone. Few users → the group is the user and their team, on the test site when the switch cannot be opened for one group only; real customers only when the user says so. A platform's percentage split only when one visitor stays on one version, page files included.
-    3) Blue-green — the old version stays ready beside the new one, so users can be moved back at once. A platform's rollback to the previous version counts.
-  - Use what the platform and the app already have. A new service, dependency or paid plan for this → ask first (§4). None of the three fits → release at the quietest time.
-  - Order: test site → merge with the switch off → on for the small group → the user says "deploy" → on for everyone.
+    2) Blue-green — the old version stays ready beside the new one, so users can be moved back at once. A platform's rollback to the previous version counts.
+  - Use what the platform and the app already have. A new service, dependency or paid plan for this → ask first (§4). Neither fits → release at the quietest time.
+  - Everyone on production sees the same version: never split visitors between an old and a new one, by percentage or by group. The first try belongs to the user and their team, on the test site.
+  - Order: automatic check on the test site (§6) → merge with the switch off → the user and their team try it on the test site with the switch on → the user says "deploy" → on for everyone; watch errors and the main flow after that.
   - Data: going back restores code, never data. Migrations only add while the previous version may still return; removing or renaming what it uses is a later, separate release. Both versions must run on the same data.
   - After each release that changes the running app, check the main user flow on the real site, without creating real orders, payments or messages.
   - Remove a temporary switch, and its old path, once the feature is open to everyone and stable; until then list it under Known issues.

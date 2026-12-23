@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 3.5 (2026-12-23)
+- core §5, WORKFLOW §8: canary removed — new features and risky changes use both a feature flag and blue-green (was: all three)
+- WORKFLOW §8 (new): everyone on production sees the same version, never a split by percentage or by group; the user and their team try it on the test site before it opens
+- WORKFLOW §8: release order — automatic check on the test site → merge switched off → the user and their team try it on the test site → "deploy" → everyone (was: a small group on production before everyone)
+- core §6, §7: "deploy" turns a switched-off feature on for users (was: opens it to more users)
+
 ## 3.4 (2026-12-23)
 - core §5: the screenshot ban is removed — screenshots may be taken at any time without asking and shown to the user (was: only for design critique and the automatic check, never sent)
 - WORKFLOW §6: screenshot budget removed (was: 15 + 15 per task, delete after reading); the automatic check attaches the screenshots the user needs when a screen changed
