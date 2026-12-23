@@ -1,5 +1,15 @@
 # Working Policy — changes by version
 
+## 3.1 (2026-12-23)
+- WORKFLOW §8 (new): safe release — every release has a known way back; a risky change that real users will meet uses a feature flag, canary or blue-green, with one `Release:` line in the PR
+- WORKFLOW §8 (new): migrations only add while the previous version may still return; removals and renames are a later release
+- WORKFLOW §8 (new): check the main user flow on the real site after each release; remove temporary switches once stable
+- WORKFLOW §8 + core §5: when production breaks, go back first by the fastest way (switch off → previous version → revert), then find the cause; a platform rollback is followed by a revert on main
+- WORKFLOW §7: breaking a safe-release rule = High in review
+- core §5 (new): safe release line; small changes need only the way back
+- core §6: merge condition — the way back is known; opening a feature to more users needs "deploy"; going back after a breakage needs no approval word
+- core §7: "deploy" also covers opening a feature to more users
+
 ## 3.0 (2026-12-11)
 - Simplified UI toolset: impeccable (design: critique, layout, distill, clarify, adapt, audit) + layout-grid (measure) + design/base.DESIGN.md (rules); ui-ux-pro-max and better-layout removed from the policy
 - WORKFLOW §5: one UI design loop — impeccable (agent picks the commands) → look (screenshot critique) → layout-grid measure → gate 1; the user never has to name a skill
