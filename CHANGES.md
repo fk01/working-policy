@@ -1,5 +1,12 @@
 # Working Policy — changes by version
 
+## 4.0 (2026-12-23)
+- WORKFLOW §3, §8, core §5 (new): after merge, once production is verified, the agent deletes the task's merged branch, so the platform removes its test address (free plans hold about 100 per app); never main, unmerged work, an open PR or another thread's branch
+- WORKFLOW §8 (new): platform limit reached → count, tell the user and ask once before deleting old test addresses in bulk
+- WORKFLOW §11: versions are compared number by number
+- INSTALL.md: deletes its own branch after merge; reports whether GitHub deletes merged branches by itself
+- Numbered 4.0 because 3.10 could be read as older than 3.9
+
 ## 3.9 (2026-12-23)
 - WORKFLOW §9, core §7 (new): "try it" message — the same short Thai message every time the user is asked to open something: link, sign-in, whose data, what to try, what to type; no platform words
 - WORKFLOW-RELEASE (new): every page of a test site or preview shows an amber "เว็บทดสอบ" strip and a "[ทดสอบ]" tab title; never on the real site (High in review); no mockup needed for the strip
