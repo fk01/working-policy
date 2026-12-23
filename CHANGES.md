@@ -1,5 +1,10 @@
 # Working Policy — changes by version
 
+## 3.4 (2026-12-23)
+- core §5: the screenshot ban is removed — screenshots may be taken at any time without asking and shown to the user (was: only for design critique and the automatic check, never sent)
+- WORKFLOW §6: screenshot budget removed (was: 15 + 15 per task, delete after reading); the automatic check attaches the screenshots the user needs when a screen changed
+- Kept: real customers' data and secrets hidden, files not committed to the repo, a mockup is an interactive page and never a picture, UI approval on a real device
+
 ## 3.3 (2026-12-23)
 - core §5 (new), WORKFLOW §6 (new): automatic check — the agent tries every change to logic or to a screen itself with Playwright (MCP or library) on the test site, with screenshots to check the UI, before the user looks and before merge
 - core §5: screenshots allowed for the automatic check too (was: design critique only); still never saved, committed or sent

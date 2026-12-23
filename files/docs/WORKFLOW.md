@@ -1,4 +1,4 @@
-# WORKFLOW v3.3 — read before any task that changes code, UI, config or docs
+# WORKFLOW v3.4 — read before any task that changes code, UI, config or docs
 
 ## 1. Session capability check (first step; result in one line of the Execution Plan)
 Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge.
@@ -65,7 +65,7 @@ As M, plus:
   - Existing screen: open the real page (dev server or production), capture its rendered HTML with the computed/linked CSS, real fonts and the data shown, put that capture in the tab, then apply only the proposed changes on top. Make it clickable for the changed flow with small scoped JS; app JS is not copied.
   - New screen: build it inside the real app's shell (real header, nav, footer captured as above) using the app's own CSS and tokens, with realistic data taken from the app (no lorem ipsum, no invented brand).
   - web-artifacts-builder tabs follow the same rule: import the captured CSS and tokens, reuse the app's real markup structure, and match the captured screen before changing anything.
-  - Before showing the tab: screenshot the real screen and the tab's unchanged parts side by side (design critique budget, §6); any visible difference that is not part of the proposal → fix it.
+  - Before showing the tab: screenshot the real screen and the tab's unchanged parts side by side; any visible difference that is not part of the proposal → fix it.
 - Preview mode (user says "preview" for the task, or the change needs real data, real JS or real performance to judge): skip the artifact tab; implement on the task branch, deploy the branch preview, and gate 1 = the user's approval of that preview on a real device. Nothing merges before that approval; rejected → revise on the branch or close it without merging. Gate 2 is then the same preview after review fixes.
 - Tabs are numbered in order and appended at the end; a new tab carries a "ใหม่" badge until approved; the tab name says what it shows or changes (e.g. `9 ลงชื่อ v2 · จำนวนรับ/สำรอง`).
 - Each tab is wrapped in `<section id="t<n>">`; every CSS selector of that tab starts with `#t<n>`; its JS is an IIFE that touches only `#t<n>`. Shared code = the tab switcher only; never change shared CSS or JS in a way that alters an earlier tab.
@@ -82,11 +82,11 @@ As M, plus:
 - Automatic check on the test site — every change to logic or to a screen, before the user is asked to look and before merge. The agent runs it by itself, with the Playwright MCP when the session has it, else the Playwright library already installed:
   1) Walk the changed flow from start to end as a real user would, on a phone and on a desktop width, plus one case that must fail (e.g. a wrong value). A feature with a switch: once on, once off.
   2) Screenshot each changed step and look at it: layout, wrong or missing text, wrong state, wrong numbers. Also check for console errors and failed requests.
-  3) Fix what it finds and run the failed step again. Report which flows ran, the actual result and what was not checked.
+  3) Fix what it finds and run the failed step again. Report which flows ran, the actual result and what was not checked; when a screen changed, attach the screenshots the user needs to check it.
   - Made-up data only, on the test site (§8). None yet → the same check on the app running locally. Never on production, where only the read-only look after a release (§8) is allowed.
   - It does not replace the automated tests, the independent review or the user's approval at gate 2.
 - Design critique (look before measuring) — every visible UI change and every mockup tab, before the UX check: screenshot each changed screen at 375px (plus 768 and 1200px when the layout changes) and critique it as a designer and as a first-time user: what looks wrong, crooked, muddy, cluttered or confusing; background bleeding through overlays; disabled states that look broken; placeholders styled like values; missing states (today, selected, empty, loading, error); dead space; content that tells the user nothing. List findings ordered by impact with a concrete fix each; fix them in the tab before the UX check. Findings that change scope or the approved design → report, do not change.
-- Screenshot budget: at most 3 widths per screen, 15 per task for design critique and 15 per task for the automatic check; read them, then delete them; never commit, upload, embed or send them. Over budget or any other purpose → ask the user. A session that cannot take screenshots → "design critique and automatic check not done: no screenshots" in the report.
+- Screenshots (core §5): as many as the check needs. The user gets the few that matter, not every one, as attachments in the chat or in an artifact, never committed to the repo. Take them with made-up data; a picture from production hides real customers' data first. A session that cannot take screenshots → "design critique and automatic check not done: no screenshots" in the report.
 - Integrity: quote the command and the actual result; never infer a pass from reading code; failed test → fix and re-run; never hide a failure or known issue. Automated pass ≠ UX approval.
 
 ## 7. Independent review
