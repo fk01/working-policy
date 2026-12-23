@@ -20,7 +20,7 @@ WHOLE_FILES = ("docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE
 BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
 MERGE_LINE = '- Merge: auto ("hold" pauses a PR, "M" releases it; write "manual (M)" here to require M on every PR)'
-TEST_SITE_LINE = "- Test site: <needed / not needed yet — why (date); if needed, its URL>"
+TEST_SITE_LINE = "- Test site: <needed / not needed yet — why (date); if needed, form: preview or own site, and its URL>"
 TEMPLATE_TAIL = f"""
 ## Project facts (edit per repo)
 - Mockup artifact: <URL or (none yet)>

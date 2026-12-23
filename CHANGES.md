@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 3.8 (2026-12-23)
+- WORKFLOW-RELEASE (new): each project picks the form of its test site — a branch preview with its own data by default, a site of its own only when leaving keys out is not enough (money, mail or message steps to try, scheduled jobs, sign-in tied to one address, regular testers)
+- WORKFLOW-RELEASE (new): a working test site is never rebuilt only to match the list; moving from preview to own site is asked first
+- WORKFLOW-RELEASE: Cloudflare — Durable Objects are separate by themselves; preview secrets go in the previews base settings, never production's values
+- core §5, install.py, INSTALL.md: the form is recorded in the Test site line of Project facts
+
 ## 3.7 (2026-12-23)
 - WORKFLOW-RELEASE (new): the agent decides whether a project needs a test site and records it with the reason in Project facts; needed when other people use the app, production holds data that cannot be made again, or it sends real messages or takes payments (was: every project was asked)
 - WORKFLOW-RELEASE (new): the decision is made again before the app opens to other people or gains sign-up, payment or messages
