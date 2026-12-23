@@ -1,4 +1,4 @@
-# WORKFLOW v3.8 — read before any task that changes code, UI, config or docs
+# WORKFLOW v3.9 — read before any task that changes code, UI, config or docs
 
 Read more only when it applies: docs/WORKFLOW-UI.md (visible UI change) · docs/WORKFLOW-RELEASE.md (change to the running app, §8).
 
@@ -91,6 +91,21 @@ As M, plus:
 ## 9. Hand-off
 - Completion Report (core §7). Status stays Pending Human Review until the user answers, Held until "M"; Completed only after production is verified.
 - Each human action is one word: "approve mockup", "approve", "hold", "M", "deploy".
+- "Try it" message — every time the user is asked to open a preview, a test site or the real site. Same shape in every project, sent as a message the user sees verbatim:
+
+  ```
+  🧪 เว็บทดสอบ — <what is ready, in a few words>
+  ลิงก์: <address that opens the changed screen directly>
+  เข้าใช้: <code or who to sign in as; leave the line out when not needed>
+  ข้อมูล: สมมติ ไม่กระทบของจริง
+  ลอง: 1) <step and what should happen> 2) ...
+  โอเคแล้วพิมพ์: <approve / deploy> → <what happens then>
+  ```
+
+  - The real site → first line "🟢 เว็บจริง — <what is live>", ข้อมูล: "ของจริง" and what not to tap; leave out the last line when nothing is asked.
+  - "ดูอย่างเดียว" in place of the ข้อมูล line when the page reaches real data (§8 "look only").
+  - At most 4 steps, words a first-time user understands. No branch, preview, Worker, D1, PR or tier in it; those go in the Completion Report. A password goes in only when it opens made-up data.
+  - Open the link and walk the steps yourself first; a link that was not opened is not sent.
 
 ## 10. Repo setup files (installed with the policy)
 - `.claude/agents/reviewer.md` — read-only reviewer (tools Read, Grep, Glob; no Bash, no Edit, no Write). It has no `model` field, so it inherits the app's default for subagents. After the first review in a repo, check the model it reports: if it is the Coordinator's model rather than the Threads model, add `model: opus` to its frontmatter (S change). install.py keeps that line on every update and replaces the rest of the file.

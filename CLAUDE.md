@@ -9,5 +9,5 @@ This repo is the single source of the Working Policy that gets installed into fk
   2. Add a `CHANGES.md` entry at the top listing each rule changed, one line each.
   3. Check `install.py` still works: in a scratch git repo run `python3 -I <this repo>/install.py` and confirm it exits 0.
   4. Commit directly to main with the version in the message. No PR, no review, no gates in this repo.
-- Keep `files/CLAUDE.policy-block.md` wrapped in the BEGIN/END markers and under ~60 lines; detail goes to `files/docs/WORKFLOW.md`, or to `WORKFLOW-UI.md` / `WORKFLOW-RELEASE.md` when only some tasks need it.
+- Keep `files/CLAUDE.policy-block.md` wrapped in the BEGIN/END markers and under ~65 lines; detail goes to `files/docs/WORKFLOW.md`, or to `WORKFLOW-UI.md` / `WORKFLOW-RELEASE.md` when only some tasks need it.
 - Never add a `model` field to `files/.claude/agents/reviewer.md`; models follow the app's settings.

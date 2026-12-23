@@ -1,6 +1,6 @@
 <!-- BEGIN WORKING POLICY -->
-# WORKING POLICY — core v3.8
-Policy version: 3.8 (2026-12-23). Updates replace only this marked block; Project facts and Project notes below it are kept; old policy text is never kept and nothing is duplicated.
+# WORKING POLICY — core v3.9
+Policy version: 3.9 (2026-12-23). Updates replace only this marked block; Project facts and Project notes below it are kept; old policy text is never kept and nothing is duplicated.
 
 ## 0. Precedence & scope
 - Single source of truth for process. Order: chat instructions > this file > docs/WORKFLOW.md > plugin skills (if any) > defaults. Plugin skills may supply HOW; this policy decides WHAT and WHEN and wins on conflict.
@@ -55,6 +55,7 @@ S may skip independent review, never a gate or a merge condition.
 
 ## 7. Reporting
 - Completion Report at every hand-off, ≤ 8 lines: Summary · Model & Effort · Tests (actual) · Review · PR / Preview / Production URL · Known issues · Human action required · Status. S tier: ≤ 3 lines.
+- Asking the user to try something → always the "try it" message (WORKFLOW §9): link, whose data, what to try, what to type. Plain Thai, no platform words. Every test page shows a "เว็บทดสอบ" strip; the real site never does (WORKFLOW-RELEASE).
 - Human actions are one word each: "approve mockup", "approve", "hold", "M" (release a held PR), "deploy" (merge and turn on a feature behind a switch, or a manual production deploy).
 - Status: Pending · In Progress · Pending Mockup Approval · Testing · In Code Review · Changes Required · Pending Human Review · Held · Blocked · Completed (only when merged and production verified, or the task needs no merge).
 <!-- END WORKING POLICY -->

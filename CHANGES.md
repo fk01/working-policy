@@ -1,5 +1,9 @@
 # Working Policy — changes by version
 
+## 3.9 (2026-12-23)
+- WORKFLOW §9, core §7 (new): "try it" message — the same short Thai message every time the user is asked to open something: link, sign-in, whose data, what to try, what to type; no platform words
+- WORKFLOW-RELEASE (new): every page of a test site or preview shows an amber "เว็บทดสอบ" strip and a "[ทดสอบ]" tab title; never on the real site (High in review); no mockup needed for the strip
+
 ## 3.8 (2026-12-23)
 - WORKFLOW-RELEASE (new): each project picks the form of its test site — a branch preview with its own data by default, a site of its own only when leaving keys out is not enough (money, mail or message steps to try, scheduled jobs, sign-in tied to one address, regular testers)
 - WORKFLOW-RELEASE (new): a working test site is never rebuilt only to match the list; moving from preview to own site is asked first
