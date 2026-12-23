@@ -1,5 +1,15 @@
 # Working Policy — changes by version
 
+## 3.2 (2026-12-23)
+- WORKFLOW §8 (new) + core §5: test site before production — own URL, database, storage and secrets, made-up data, no mail, messages or payments to real people, closed to outsiders, free plan only; none yet → ask once, and what to do until then
+- WORKFLOW §8 (new): a migration runs on the test database first
+- WORKFLOW §8 + core §5: new features and risky changes use all three ways (was: at least one); one that does not fit is named in the `Release:` line
+- WORKFLOW §8: every new feature gets its own switch (was: only as one of the three choices); not for bug or security fixes, copy or styling
+- WORKFLOW §8: canary with few users = the user and their team first; real customers only when the user says so; percentage split only when a visitor stays on one version
+- WORKFLOW §8 (new): release order — test site → merge switched off → small group → "deploy" → everyone
+- WORKFLOW §7: a test site that can reach production data or real people = High in review
+- core §6: merge condition names preview or test site
+
 ## 3.1 (2026-12-23)
 - WORKFLOW §8 (new): safe release — every release has a known way back; a risky change that real users will meet uses a feature flag, canary or blue-green, with one `Release:` line in the PR
 - WORKFLOW §8 (new): migrations only add while the previous version may still return; removals and renames are a later release
