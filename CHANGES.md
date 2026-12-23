@@ -1,5 +1,16 @@
 # Working Policy — changes by version
 
+## 3.6 (2026-12-23)
+- core §6, WORKFLOW-RELEASE: a change behind a switch needs two approvals, mockup and "deploy" (was three: mockup, "approve", "deploy"); "deploy" merges it switched off, verifies production, then turns it on
+- WORKFLOW §8, WORKFLOW-RELEASE (new): a preview the user tries must not write to production data; how to check on Cloudflare and Railway
+- WORKFLOW-RELEASE (new): restore point before a production migration or data script; restoring a database needs the user's yes; missing restore point = High in review
+- WORKFLOW §3: the steps of S, M and L now name the automatic check, the test site and the switch (were only in the standard order)
+- WORKFLOW §1, core §6: no artifact tool → preview mode (was: Blocked)
+- WORKFLOW split: §5 and the UI checks → docs/WORKFLOW-UI.md, test site and safe release → docs/WORKFLOW-RELEASE.md, each read only when it applies
+- INSTALL.md: clone into a new temp folder (the old `rm -rf` step was denied by the policy's own settings.json)
+- install.py: keeps a repo's `model:` line in reviewer.md; installs the two new workflow files
+- design/base.DESIGN.md: light text-muted #66666B (was #6E6E73, 4.26:1 on surface-raised)
+
 ## 3.5 (2026-12-23)
 - core §5, WORKFLOW §8: canary removed — new features and risky changes use both a feature flag and blue-green (was: all three)
 - WORKFLOW §8 (new): everyone on production sees the same version, never a split by percentage or by group; the user and their team try it on the test site before it opens

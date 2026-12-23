@@ -4,7 +4,8 @@
     python3 /path/to/unzipped/install.py
 
 Idempotent: replaces only the marked policy block in CLAUDE.md (keeps Project facts /
-Project notes), replaces docs/WORKFLOW.md, .claude/agents/reviewer.md and design/base.DESIGN.md, merges
+Project notes), replaces docs/WORKFLOW*.md, .claude/agents/reviewer.md (keeping its
+`model:` line) and design/base.DESIGN.md, merges
 .claude/settings.json permissions without duplicates. Makes no git changes.
 """
 import json
@@ -14,6 +15,8 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent / "files"
 ROOT = Path.cwd()
+REVIEWER = ".claude/agents/reviewer.md"
+WHOLE_FILES = ("docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE.md", REVIEWER, "design/base.DESIGN.md")
 BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
 MERGE_LINE = '- Merge: auto ("hold" pauses a PR, "M" releases it; write "manual (M)" here to require M on every PR)'
@@ -37,11 +40,18 @@ def write(p: Path, s: str) -> None:
     p.write_text(s, encoding="utf-8")
 
 
+def frontmatter_model(text: str) -> str:
+    """The repo's own `model:` line in an agent file's frontmatter, or ""."""
+    fm = re.match(r"---\n(.*?)\n---\n", text, flags=re.S)
+    m = re.search(r"^model:.*$", fm.group(1), flags=re.M) if fm else None
+    return m.group(0).rstrip() if m else ""
+
+
 def main() -> int:
     if not (ROOT / ".git").exists():
         print(f"ERROR: {ROOT} is not a git repo root. cd to the repo root first.")
         return 1
-    for rel in ("CLAUDE.policy-block.md", "docs/WORKFLOW.md", ".claude/agents/reviewer.md", ".claude/settings.json", "design/base.DESIGN.md"):
+    for rel in ("CLAUDE.policy-block.md", *WHOLE_FILES, ".claude/settings.json"):
         if not (SRC / rel).exists():
             print(f"ERROR: {rel} missing next to install.py")
             return 1
@@ -80,11 +90,18 @@ def main() -> int:
         changes.append("CLAUDE.md: created")
     write(claude, new)
 
-    # 2. docs/WORKFLOW.md and 3. reviewer agent: whole-file replace
-    for rel in ("docs/WORKFLOW.md", ".claude/agents/reviewer.md", "design/base.DESIGN.md"):
+    # 2-3. workflow files, reviewer agent, design base: whole-file replace
+    for rel in WHOLE_FILES:
         existed = (ROOT / rel).exists()
-        write(ROOT / rel, read(SRC / rel))
-        changes.append(f"{rel}: {'replaced' if existed else 'created'}")
+        new = read(SRC / rel)
+        note = ""
+        if rel == REVIEWER and existed:
+            model = frontmatter_model(read(ROOT / rel))
+            if model:
+                new = new.replace("\n---\n", f"\n{model}\n---\n", 1)
+                note = f" (kept '{model}')"
+        write(ROOT / rel, new)
+        changes.append(f"{rel}: {'replaced' if existed else 'created'}{note}")
 
     # 4. settings.json: merge permissions, keep repo entries, no duplicates
     src = json.loads(read(SRC / ".claude/settings.json"))
