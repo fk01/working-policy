@@ -20,10 +20,12 @@ WHOLE_FILES = ("docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE
 BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
 MERGE_LINE = '- Merge: auto ("hold" pauses a PR, "M" releases it; write "manual (M)" here to require M on every PR)'
+TEST_SITE_LINE = "- Test site: <needed / not needed yet — why (date); if needed, its URL>"
 TEMPLATE_TAIL = f"""
 ## Project facts (edit per repo)
 - Mockup artifact: <URL or (none yet)>
 - Preview: <platform and how the PR preview URL appears>
+{TEST_SITE_LINE}
 - Tests: <command>
 {MERGE_LINE}
 
@@ -82,6 +84,11 @@ def main() -> int:
         if "- Merge word:" in new:
             new = re.sub(r"^- Merge word:.*$", MERGE_LINE, new, flags=re.M)
             changes.append("CLAUDE.md: 'Merge word: M' line changed to 'Merge: auto'")
+        if "## Project facts" in new and not re.search(r"^- Test site:", new, flags=re.M):
+            head, facts = new.split("## Project facts", 1)
+            anchor = re.search(r"^- Preview:.*$", facts, flags=re.M) or re.search(r"^[^\n]*$", facts, flags=re.M)
+            new = head + "## Project facts" + facts[:anchor.end()] + "\n" + TEST_SITE_LINE + facts[anchor.end():]
+            changes.append("CLAUDE.md: 'Test site' line added to Project facts")
         if "## Project notes" not in new:
             new = new.rstrip("\n") + "\n\n## Project notes\n"
             changes.append("CLAUDE.md: Project notes section added")
@@ -130,7 +137,7 @@ def main() -> int:
     for c in changes:
         print(" -", c)
     facts = read(claude)
-    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform")):
+    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform", "<needed / not")):
         print("TODO: Project facts in CLAUDE.md still have placeholders — fill them from the repo.")
     return 0
 

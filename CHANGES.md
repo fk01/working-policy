@@ -1,5 +1,11 @@
 # Working Policy — changes by version
 
+## 3.7 (2026-12-23)
+- WORKFLOW-RELEASE (new): the agent decides whether a project needs a test site and records it with the reason in Project facts; needed when other people use the app, production holds data that cannot be made again, or it sends real messages or takes payments (was: every project was asked)
+- WORKFLOW-RELEASE (new): the decision is made again before the app opens to other people or gains sign-up, payment or messages
+- core §5, WORKFLOW §6, §8: "not needed yet" → local check and branch preview are enough; no second database, no switch required
+- install.py, INSTALL.md: "Test site" line added to Project facts
+
 ## 3.6 (2026-12-23)
 - core §6, WORKFLOW-RELEASE: a change behind a switch needs two approvals, mockup and "deploy" (was three: mockup, "approve", "deploy"); "deploy" merges it switched off, verifies production, then turns it on
 - WORKFLOW §8, WORKFLOW-RELEASE (new): a preview the user tries must not write to production data; how to check on Cloudflare and Railway
