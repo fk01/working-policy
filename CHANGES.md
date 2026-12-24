@@ -4,6 +4,7 @@
 - core §5, WORKFLOW-RELEASE (new): every app has an admin page, whatever its size, no exception; a project that wants none does not install the policy. There the user sees and corrects the app's data and turns new features on and off without calling an agent, after signing in, which the server checks. New app: part of its first version. Existing app without one: said once and offered as a task of its own, never built unasked, and no other task waits for it
 - WORKFLOW-RELEASE: the switch of a new feature sits in the admin page; a repo that installs the policy for the first time gets an "Admin page" line in Project facts (install.py, INSTALL.md)
 - core §5, §7, WORKFLOW-UI, WORKFLOW §9 (new): every mockup says how to use it, on its own page and in the message that sends it: what is new, where to press, what must be seen, at most 4 numbered lines with the same numbers on the picture. The "try it" message has a form for a mockup; a bare link with "is this OK?" is never sent
+- core §0, WORKFLOW (new): after a long chat was compacted, docs/WORKFLOW.md and the files the task needs are read again before going on, because a summary does not carry the rules
 
 ## 4.2 (2026-12-24)
 - core §5, WORKFLOW §6, §7, reviewer.md (new): a test or check is never deleted, skipped, switched off or made easier to get a pass; one that is wrong because something new was agreed is named to the user before it is changed; the reviewer reports a loosened check as High, in every round
