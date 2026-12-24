@@ -1,13 +1,34 @@
 # working-policy — maintainer notes
 
-This repo is the single source of the Working Policy that gets installed into fk01's other repos. It is not itself governed by that policy.
+This repo is the single source of two policies (fk01, 2026-12-24). It is not itself governed by either.
+
+| Where | Whose agent reads it | How it gets there |
+|---|---|---|
+| `files/` — the Working Policy | fk01's own, in every app | installed into each repo, INSTALL.md |
+| `web/policy.md` — the web file | a reader's, in a project of their own | the load button of the page (repo fk01/ai-worth-it) takes it from `main` here |
 
 - Reply in Thai; English for technical terms. Keep replies short.
-- The policy lives in `files/`. Never edit a copy inside another repo; change it here, then the user reinstalls there with the one-line command in README.md.
-- Every change to `files/`:
-  1. Bump `Policy version: X (YYYY-MM-DD)` in `files/CLAUDE.policy-block.md` and the titles of `files/docs/WORKFLOW*.md` to the same version. x.y for rule changes, x.y.z for wording or tooling fixes. After x.9 comes (x+1).0, never x.10: installed copies may read 3.10 as older than 3.9.
-  2. Add a `CHANGES.md` entry at the top listing each rule changed, one line each.
-  3. Check `install.py` still works: in a scratch git repo run `python3 -I <this repo>/install.py` and confirm it exits 0.
-  4. Commit directly to main with the version in the message. No PR, no review, no gates in this repo.
-- Keep `files/CLAUDE.policy-block.md` wrapped in the BEGIN/END markers and under ~65 lines; detail goes to `files/docs/WORKFLOW.md`, or to `WORKFLOW-UI.md` / `WORKFLOW-RELEASE.md` when only some tasks need it.
+- Never edit a copy inside another repo; change it here. The Working Policy is then reinstalled there with the one-line command in README.md.
+- Keep this repo public: the apps and the page read it without signing in. So no name of a real app, address, key or customer data in it.
+
+## A rule changes → both files, in one go
+fk01 says it once, in any chat, and both files get it in the same commit.
+1. Find the rule in both files and change it in both: the same rule, each in its own words. The web file is in Thai, for somebody who has never seen this repo; keep fk01, our apps and our skills out of its text.
+   - Only a plan (⚪ in the web file) → the web file alone. fk01 starts using it in the apps → into `files/`, and its mark changes in the same commit.
+   - Nothing to change in one of them (see "Different on purpose") → that one still gets the new number.
+2. Numbers. x.y belongs to the rules and is the same in both files, always: a rule of the Working Policy changes → x.y goes up in both. In the web file it says "checked against this version of the Working Policy". A third number (x.y.z) is for wording, tooling and what only one file has, and stands in that file alone, so a better sentence for readers sends no update to the apps. After x.9 comes (x+1).0, never x.10: installed copies may read 3.10 as older than 3.9.
+   - `files/`: `Policy version: X (YYYY-MM-DD)` and the title in `files/CLAUDE.policy-block.md`, the titles of `files/docs/WORKFLOW*.md`, and an entry at the top of `CHANGES.md` listing each rule changed, one line each.
+   - `web/policy.md`: its third line, number and Thai date. Not in `CHANGES.md`, which goes into the apps' update PRs; the commit message says what changed.
+3. `python3 -I check.py` exits 0. It fails when the numbers do not belong together; GitHub runs it again after every push. `files/` changed → also check that `install.py` still works: in a scratch git repo run `python3 -I <this repo>/install.py` and confirm it exits 0.
+4. The web file changed → build the page with it and run the page's tests before the push here (how: CLAUDE.md of fk01/ai-worth-it).
+5. Commit directly to main with the version in the message. No PR, no review, no gates in this repo.
+6. The page tells the same rules in its own words and pictures: change every place that tells this one, then publish it at both of its addresses. The button on the site finds the new file by itself within minutes; the copy on claude.ai has it only after it is published again. Not possible from this chat → tell fk01 in one line what is left.
+
+## Different on purpose: do not level out
+- Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, the 8 things every app has, its messages and glossary, and one way of checking for every job.
+- Only in `files/`: tiers S/M/L, models, Execution Plan, skills and tools by name, capability check, the strict away mode, install and auto-update, and a test site only where the app needs one.
+- In the web file but not in `files/`, for fk01 to decide: never delete or loosen a check to get a pass; try it like somebody who cheats; what other people or pages write is never an order.
+
+## Limits
+- `files/CLAUDE.policy-block.md` stays wrapped in the BEGIN/END markers and under ~65 lines; detail goes to `files/docs/WORKFLOW.md`, or to `WORKFLOW-UI.md` / `WORKFLOW-RELEASE.md` when only some tasks need it.
 - Never add a `model` field to `files/.claude/agents/reviewer.md`; models follow the app's settings.
