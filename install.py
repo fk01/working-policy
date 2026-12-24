@@ -6,7 +6,8 @@
 Idempotent: replaces only the marked policy block in CLAUDE.md (keeps Project facts /
 Project notes), replaces docs/WORKFLOW*.md, .claude/agents/reviewer.md (keeping its
 `model:` line) and design/base.DESIGN.md, merges
-.claude/settings.json permissions without duplicates. Makes no git changes.
+.claude/settings.json permissions without duplicates and takes out the ones the policy
+no longer pre-allows. Makes no git changes.
 """
 import json
 import re
@@ -19,7 +20,8 @@ REVIEWER = ".claude/agents/reviewer.md"
 WHOLE_FILES = ("docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE.md", REVIEWER, "design/base.DESIGN.md")
 BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
-MERGE_LINE = '- Merge: auto ("hold" pauses a PR, "M" releases it; write "manual (M)" here to require M on every PR)'
+GOES_LIVE_LINE = '- Goes live by itself: nothing, every job waits for "deploy" (only the user opens a risk level, WORKFLOW §8; write it here with the date)'
+RETIRED_ALLOW = ("Bash(gh pr merge:*)",)  # merging can go live, so it is not pre-allowed
 TEST_SITE_LINE = "- Test site: <needed / not needed yet — why (date); if needed, form: preview or own site, and its URL>"
 TEMPLATE_TAIL = f"""
 ## Project facts (edit per repo)
@@ -27,7 +29,7 @@ TEMPLATE_TAIL = f"""
 - Preview: <platform and how the PR preview URL appears>
 {TEST_SITE_LINE}
 - Tests: <command>
-{MERGE_LINE}
+{GOES_LIVE_LINE}
 
 ## Project notes
 """
@@ -47,6 +49,20 @@ def frontmatter_model(text: str) -> str:
     fm = re.match(r"---\n(.*?)\n---\n", text, flags=re.S)
     m = re.search(r"^model:.*$", fm.group(1), flags=re.M) if fm else None
     return m.group(0).rstrip() if m else ""
+
+
+def replace_merge_line(text: str) -> tuple[str, str]:
+    """Swap the old `- Merge:` line in Project facts for GOES_LIVE_LINE; also return the old line, or ""."""
+    section = re.search(r"^## Project facts.*?(?=^## |\Z)", text, flags=re.M | re.S)
+    if not section:
+        return text, ""
+    facts = section.group(0)
+    old = re.search(r"^- Merge(?: word)?:.*\n?", facts, flags=re.M)
+    if not old:
+        return text, ""
+    line = "" if re.search(r"^- Goes live by itself:", facts, flags=re.M) else GOES_LIVE_LINE + "\n"
+    facts = facts[:old.start()] + line + facts[old.end():]
+    return text[:section.start()] + facts + text[section.end():], old.group(0).strip()
 
 
 def main() -> int:
@@ -81,9 +97,9 @@ def main() -> int:
         else:
             new = block + "\n" + TEMPLATE_TAIL + text
             changes.append("CLAUDE.md: policy block added on top; existing content kept under Project notes")
-        if "- Merge word:" in new:
-            new = re.sub(r"^- Merge word:.*$", MERGE_LINE, new, flags=re.M)
-            changes.append("CLAUDE.md: 'Merge word: M' line changed to 'Merge: auto'")
+        new, old_merge = replace_merge_line(new)
+        if old_merge:
+            changes.append(f"CLAUDE.md: Project facts now say what goes live by itself, in place of: {old_merge}")
         if "## Project facts" in new and not re.search(r"^- Test site:", new, flags=re.M):
             head, facts = new.split("## Project facts", 1)
             anchor = re.search(r"^- Preview:.*$", facts, flags=re.M) or re.search(r"^[^\n]*$", facts, flags=re.M)
@@ -130,8 +146,11 @@ def main() -> int:
             if item not in cur:
                 cur.append(item)
                 added += 1
+    retired = [item for item in perms["allow"] if item in RETIRED_ALLOW]
+    perms["allow"] = [item for item in perms["allow"] if item not in RETIRED_ALLOW]
     write(dst_p, json.dumps(dst, indent=2, ensure_ascii=False) + "\n")
-    changes.append(f".claude/settings.json: {'merged' if settings_existed else 'created'} ({added} entries added)")
+    note = f", no longer pre-allowed: {', '.join(retired)}" if retired else ""
+    changes.append(f".claude/settings.json: {'merged' if settings_existed else 'created'} ({added} entries added{note})")
 
     print(f"Working Policy {version} installed in {ROOT} (previous: {old_version})")
     for c in changes:

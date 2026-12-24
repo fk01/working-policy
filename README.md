@@ -10,11 +10,11 @@
 อัปเดต Working Policy จาก github.com/fk01/working-policy ทำตาม INSTALL.md ในนั้น
 ```
 
-agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้ว merge ตาม policy
+agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้พิมพ์ `deploy` ก่อน merge
 
 ## แก้ policy
 
-ในแชทที่ attach repo นี้ พิมพ์ว่าจะเปลี่ยนกฎอะไร agent จะทำตาม `CLAUDE.md` ของ repo นี้: แก้ไฟล์ใน `files/`, bump version, เพิ่มรายการใน `CHANGES.md`, commit ลง main แต่ละ repo จะอัปเดตเองตอนเริ่มงาน dev ครั้งถัดไป หรือพิมพ์บรรทัดติดตั้งเพื่ออัปเดตทันที
+ในแชทที่ attach repo นี้ พิมพ์ว่าจะเปลี่ยนกฎอะไร agent จะทำตาม `CLAUDE.md` ของ repo นี้: แก้ไฟล์ใน `files/`, bump version, เพิ่มรายการใน `CHANGES.md`, commit ลง main งาน dev ครั้งถัดไปของแต่ละ repo จะทำตามกฎใหม่เลย และเปิด PR อัปเดตไว้รอ `deploy` พร้อมงานนั้น หรือพิมพ์บรรทัดติดตั้งเพื่ออัปเดตทันที
 
 ## โครงสร้าง
 

@@ -1,5 +1,16 @@
 # Working Policy — changes by version
 
+## 4.1 (2026-12-24)
+- core §5, §6 (new gate 3), WORKFLOW §3, §8: every job waits for the user's "deploy" before anything reaches production, docs and policy updates too; where a merge to main deploys production, the merge itself waits (was: merged by itself when the checks passed; "deploy" only for a switched-off feature or a manual deployment)
+- core §6, WORKFLOW §8, WORKFLOW-RELEASE: a deploy command, migration, data script, setting or secret on production waits for "deploy" too; unchanged: going back to old code when production is broken waits for nobody
+- core §6, §7, WORKFLOW-RELEASE: "approve" = tried and fine, not live yet (was: merged by itself, or merged switched off); "deploy" with "not open yet" = live with the switch off
+- core §5, §7, WORKFLOW §9: "M" is gone, "hold" parks a PR until the user says to go on; new status Pending Deploy
+- WORKFLOW §8 (new): three risk levels, named with the reason every time "deploy" is asked; the user may let low, or middle behind a switch, go live by itself, high never; off from the start, recorded in Project facts
+- WORKFLOW §8 (new): one "deploy" covers only the jobs its message named; a PR that waited is brought up to main and checked again before the merge
+- WORKFLOW §9: the "try it" message names the risk level and what was not tried; a short form asks for "deploy" when there is nothing to try
+- core §0, WORKFLOW §11, INSTALL.md: a policy update is opened as a PR and followed at once, but its merge waits for "deploy", asked together with the task's; never two install PRs at a time
+- WORKFLOW §10, .claude/settings.json, install.py: `gh pr merge` is no longer pre-allowed, and is taken out of repos that have it; the "Merge" line in Project facts becomes "Goes live by itself"
+
 ## 4.0 (2026-12-23)
 - WORKFLOW §3, §8, core §5 (new): after merge, once production is verified, the agent deletes the task's merged branch, so the platform removes its test address (free plans hold about 100 per app); never main, unmerged work, an open PR or another thread's branch
 - WORKFLOW §8 (new): platform limit reached → count, tell the user and ask once before deleting old test addresses in bulk
