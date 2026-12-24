@@ -10,6 +10,7 @@ This repo is the single source of two policies (fk01, 2026-12-24). It is not its
 - Reply in Thai; English for technical terms. Keep replies short.
 - Never edit a copy inside another repo; change it here. The Working Policy is then reinstalled there with the one-line command in README.md.
 - Keep this repo public: the apps and the page read it without signing in. So no name of a real app, address, key or customer data in it.
+- Every rule explains itself in full, where it stands. Never "like in app X", never a link to another project as the pattern (fk01, 2026-12-25: "อย่าไปอ้างอิงตาม project อื่นแบบนี้เด็ดขาด"). A pattern found in an app → write down here what it looks like and how it is made.
 
 ## A rule changes → both files, in one go
 fk01 says it once, in any chat, and both files get it in the same commit.
@@ -25,7 +26,7 @@ fk01 says it once, in any chat, and both files get it in the same commit.
 6. The page tells the same rules in its own words and pictures: change every place that tells this one, then publish it at both of its addresses. The button on the site finds the new file by itself within minutes; the copy on claude.ai has it only after it is published again. Not possible from this chat → tell fk01 in one line what is left.
 
 ## Different on purpose: do not level out
-- Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, how a reader keeps the file up ("หลังจากวันแรก", the words for Project instructions, the table "กฎที่เปลี่ยนเอง"; the apps have INSTALL.md and auto-update for that), the list of 9 things every app has (two of them are rules in both: the two sites and the admin page), its messages and glossary, and one way of checking for every job.
+- Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, how a reader keeps the file up ("หลังจากวันแรก", the words for Project instructions, the table "กฎที่เปลี่ยนเอง"; the apps have INSTALL.md and auto-update for that), the list of 9 things every app has (rules in both files: the two sites, the admin page, and what a guide looks like and how it is made; only the web file asks every app for a user guide), its messages and glossary, and one way of checking for every job.
 - Only in `files/`: tiers S/M/L, models, Execution Plan, skills and tools by name, capability check, the strict away mode, install and auto-update.
 
 ## Limits
