@@ -25,7 +25,7 @@ fk01 says it once, in any chat, and both files get it in the same commit.
 6. The page tells the same rules in its own words and pictures: change every place that tells this one, then publish it at both of its addresses. The button on the site finds the new file by itself within minutes; the copy on claude.ai has it only after it is published again. Not possible from this chat → tell fk01 in one line what is left.
 
 ## Different on purpose: do not level out
-- Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, the 8 things every app has, its messages and glossary, and one way of checking for every job.
+- Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, how a reader keeps the file up ("หลังจากวันแรก", the words for Project instructions, the table "กฎที่เปลี่ยนเอง"; the apps have INSTALL.md and auto-update for that), the 8 things every app has, its messages and glossary, and one way of checking for every job.
 - Only in `files/`: tiers S/M/L, models, Execution Plan, skills and tools by name, capability check, the strict away mode, install and auto-update, and a test site only where the app needs one.
 
 ## Limits
