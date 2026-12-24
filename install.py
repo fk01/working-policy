@@ -22,7 +22,7 @@ BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
 GOES_LIVE_LINE = '- Goes live by itself: nothing, every job waits for "deploy" (only the user opens a risk level, WORKFLOW §8; write it here with the date)'
 RETIRED_ALLOW = ("Bash(gh pr merge:*)",)  # merging can go live, so it is not pre-allowed
-TEST_SITE_LINE = "- Test site: <needed / not needed yet — why (date); if needed, form: preview or own site, and its URL>"
+TEST_SITE_LINE = "- Test site: <lasting address of the test Worker and where its code is kept, never the code, or (none yet)>"
 TEMPLATE_TAIL = f"""
 ## Project facts (edit per repo)
 - Mockup artifact: <URL or (none yet)>
@@ -157,7 +157,7 @@ def main() -> int:
     for c in changes:
         print(" -", c)
     facts = read(claude)
-    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform", "<needed / not", "<address and how")):
+    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform", "<needed / not", "<lasting address", "<address and how")):
         print("TODO: Project facts in CLAUDE.md still have placeholders — fill them from the repo.")
     return 0
 
