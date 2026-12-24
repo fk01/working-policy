@@ -1,5 +1,9 @@
 # Working Policy — changes by version
 
+## 4.3 (2026-12-25)
+- core §5, WORKFLOW-RELEASE (new): every app has an admin page, whatever its size, no exception; a project that wants none does not install the policy. There the user sees and corrects the app's data and turns new features on and off without calling an agent, after signing in, which the server checks. New app: part of its first version. Existing app without one: said once and offered as a task of its own, never built unasked, and no other task waits for it
+- WORKFLOW-RELEASE: the switch of a new feature sits in the admin page; a repo that installs the policy for the first time gets an "Admin page" line in Project facts (install.py, INSTALL.md)
+
 ## 4.2 (2026-12-24)
 - core §5, WORKFLOW §6, §7, reviewer.md (new): a test or check is never deleted, skipped, switched off or made easier to get a pass; one that is wrong because something new was agreed is named to the user before it is changed; the reviewer reports a loosened check as High, in every round
 - core §5, WORKFLOW §6 (new): the automatic check also tries the change like somebody who cheats: another person's data, an admin page without signing in, a changed price, paying twice; none may work. With made-up data on the test site or locally, never on production, as the rest of that check

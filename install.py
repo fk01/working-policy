@@ -28,6 +28,7 @@ TEMPLATE_TAIL = f"""
 - Mockup artifact: <URL or (none yet)>
 - Preview: <platform and how the PR preview URL appears>
 {TEST_SITE_LINE}
+- Admin page: <address and how to sign in, never the password, or (none yet)>
 - Tests: <command>
 {GOES_LIVE_LINE}
 
@@ -156,7 +157,7 @@ def main() -> int:
     for c in changes:
         print(" -", c)
     facts = read(claude)
-    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform", "<needed / not")):
+    if any(ph in facts for ph in ("<command>", "<URL or (none yet)>", "<platform", "<needed / not", "<address and how")):
         print("TODO: Project facts in CLAUDE.md still have placeholders — fill them from the repo.")
     return 0
 
