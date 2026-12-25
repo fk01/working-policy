@@ -134,7 +134,7 @@ As M, plus:
   - Every question says whether it has to be answered now and what happens until then, in the line **ยังไม่ตอบ:**, the last one of the message above the card (a card without a message → at the end of its own text). It starts with one of three, so nobody has to guess:
     - `ไม่รีบ` = nothing stands still. Then where the job waits: "ไม่รีบ งานรออยู่ที่เว็บทดสอบ เว็บจริงยังเป็นของเดิม".
     - `งานหยุดรอ` = this job cannot go on without the answer. Then what stands still: "งานหยุดรอ ยังเริ่มเขียนไม่ได้".
-    - `รีบ` = something real is lost while it waits. Then until when and what happens after: "รีบ ลูกค้าใช้ได้แล้ว แต่ยังไม่มีใครลองจ่ายจริง". Only when it is true; never a day or an hour made up to hurry the user.
+    - `รีบ` = something real is lost while it waits. Then what is at stake: "รีบ ลูกค้าใช้ได้แล้ว แต่ยังไม่มีใครลองจ่ายจริง"; a real time limit is said too. Only when it is true; never a day or an hour made up to hurry the user.
   - This chat has no buttons → the message ends with this block, always these lines in this order, and nothing after it:
 
     👉 **รอคุณ: <what waits, in a few words>**
