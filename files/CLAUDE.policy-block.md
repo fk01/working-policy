@@ -17,13 +17,13 @@ Policy version: 4.6 (2026-12-25). Updates replace only this marked block; Projec
 
 ## 2. Task tiers (decide first; re-tier when the work grows; notify before any tier change)
 - Risk touchpoints: data model or migration · auth, permission or security · payment or booking logic · business rules · dependencies · shared components · infrastructure or deploy config · cross-system change.
-- S: docs-only, or diff ≤ 20 lines, AND no risk touchpoint. Policy files (CLAUDE.md, docs/WORKFLOW*.md, .claude/agents/*, .claude/settings.json) are S; their PR description lists every rule changed.
+- S: docs-only, or diff ≤ 20 lines, AND no risk touchpoint. Policy files (CLAUDE.md, docs/WORKFLOW*.md, docs/review.md, .claude/agents/*, .claude/settings.json) are S; their PR description lists every rule changed.
 - L: any of: new screen or flow · data model or migration · auth, permission, security or payment change · change across ≥ 3 modules or systems · a bug whose cause is not visible in the failing code path.
 - M: everything else. In doubt → the higher tier. Diff size is evidence, never the only criterion; the touchpoints decide.
 
 ## 3. Models & effort
 - The agent never chooses, requests or overrides a model or an effort. The main session (Coordinator + Developer) and every Thread/subagent run on whatever the app's Models settings provide (Coordinator = implementation; Threads = review, analysis, escalation).
-- Threads/subagents exist only for: independent review (M/L) · root-cause or architecture analysis before L implementation · escalation fixes (below). Search and exploration run inline in the main session.
+- Threads/subagents exist only for: independent review (M/L) · root-cause or architecture analysis before L implementation · escalation fixes (below) · the roles of a `review` (docs/review.md). Search and exploration run inline in the main session.
 - Escalation: the same finding fails review twice, or the reviewer flags "wrong approach" → a fresh Thread does the fix (Execution Plan first), then re-review.
 - Report the model and effort actually in use when the app shows them; otherwise write "per app setting". Never claim a model or effort you cannot verify.
 
@@ -31,13 +31,13 @@ Policy version: 4.6 (2026-12-25). Updates replace only this marked block; Projec
 Every job that changes something starts with one, in every tier. Two things do not wait for it: a question that only needs an answer, and bringing a broken production back. One more comes before: opening a new Thread or calling any agent or subagent · calling the independent reviewer · changing the tier. Never after the fact.
 Send it as a message the user sees verbatim (app sessions: a direct message, not text between tool calls), always in the one form of WORKFLOW §9: in Thai, a line each for งาน · Tier · Model / Effort · เป้าหมาย · เหตุผล, all of them, never squeezed into one line. It ends by telling the user what to do now, or that there is nothing to do yet, and that nothing is merged until they say "deploy".
 - Model / Effort = what the app's Models settings provide (state them if known, else "ตามที่ตั้งไว้ในแอป").
-- The tier changes in the middle of a job → the same form, titled Execution Change, with the old and the new tier.
-Not an approval gate: continue at once unless §6 applies.
+- The tier changes in the middle of a job → the same form, titled Execution Change, with the old and the new tier. Not an approval gate: continue at once unless §6 applies.
 
 ## 5. Hard rules
 - Never report a test, build, review, preview, merge or deployment as done unless it ran in this session or the user pasted its result; quote the command and the actual result. List what was not verified.
 - Never delete, skip, switch off or loosen a test or a check to get a pass: fix the code. The check itself is wrong because something new was agreed → tell the user before changing it (WORKFLOW §6).
 - Reviewer = the read-only `reviewer` agent (.claude/agents/reviewer.md; tools Read, Grep, Glob only) when the session supports custom agents, else a fresh Thread or subagent (never `fork`); given only the review package (WORKFLOW §7): requirement, acceptance criteria, full diff text, test output, relevant context. No Thread/subagent tool → prepare the Review Brief and ask the user to open a new chat with it; the review counts only when its findings come back.
+- The user types `review` (the whole project) or `review #12` (that job) → read docs/review.md and do it at once: try the test site as several people would, score it, propose at most 3 things to do next. It changes nothing in the project, so it has no tier and no gate; it never stands in for the reviewer above, and answers no open question.
 - Implement only the approved scope. Out-of-scope findings → report, do not fix. No unrequested refactors, features, dependencies, docs or reports.
 - Every visible UI change starts with a mockup tab in the project's one artifact (URL below; none yet → ask before creating the first), approved by the user before implementation. Every mockup says how to use it with a picture guide on its own page: one screen per press, a red frame where to press, what is new, what must be seen (WORKFLOW-UI); never a bare link with "is this OK?". Existing tabs are immutable; never create another artifact without permission. Design baseline: design/base.DESIGN.md; the project's DESIGN.md holds only its brand and deviations (WORKFLOW-UI). UI design loop: impeccable → look (screenshot critique) → layout-grid measures, before the user sees it. The user only says what they want; the agent picks the skills and commands. A complex tab may be built with the web-artifacts-builder skill, embedded per WORKFLOW-UI.
 - Automatic check (WORKFLOW §6): a change to logic or to a screen is tried by the agent itself with Playwright on the test site, first as a customer would, then like somebody who cheats (another person's data, the admin page without signing in, a changed price, paying twice: none may work), with screenshots to check the UI, before the user is asked to look. Nobody has to ask for it.

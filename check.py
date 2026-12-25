@@ -5,8 +5,8 @@
 
 files/ is the Working Policy of fk01's own apps, web/policy.md the file readers of the page take home,
 web/changes.md what each version brought, shown on the page. The first two numbers of the versions are the
-same, always; CLAUDE.md says what they mean. Both policies ask the user in one form, with two words.
-Exit 1 = something was forgotten, and what.
+same, always; CLAUDE.md says what they mean. Both policies ask the user in one form, with two words, and
+review a project by the same text. Exit 1 = something was forgotten, and what.
 """
 import re
 import sys
@@ -18,6 +18,7 @@ BLOCK = "files/CLAUDE.policy-block.md"
 WEB = "web/policy.md"
 NOTES = "web/changes.md"
 FLOW = "files/docs/WORKFLOW.md"
+REVIEW = "files/docs/review.md"
 # every place that carries the number of files/
 APPS = (
     (BLOCK, rf"^# WORKING POLICY — core v{NUMBER}$"),
@@ -28,6 +29,9 @@ APPS = (
 )
 # how a chat without buttons asks: the same lines in both policies, in this order
 ASK = ["ลองก่อน", "ถ้าโอเค พิมพ์", "พิมพ์แล้ว", "ถ้าไม่โอเค"]
+# how a project is reviewed: the user's own text, the same in both policies. In files/ it is a file of its own, and what only the apps need comes after it
+REVIEW_TITLE = "รีวิวโปรเจกต์จากการใช้งานจริงและเสนองานถัดไป"
+REVIEW_APPS = "\n## ในแอปที่ใช้ Working Policy"
 # words and forms from before 4.6; only a line that says they are old may name them
 OLD = re.compile(r"approve mockup|approve task|โอเคแล้วพิมพ์")
 
@@ -75,6 +79,24 @@ def ask(rel: str) -> list[str]:
     return left
 
 
+def review() -> list[str]:
+    """What is wrong with the text behind the word `review`: it is there, the same in both, installed, and the core sends the agent to it."""
+    if not (ROOT / REVIEW).exists():
+        return [f"{REVIEW} is missing"]
+    text, _, apps = read(REVIEW).partition(REVIEW_APPS)
+    part = re.search(rf"^#(# {REVIEW_TITLE}\n.*?)(?=^## |\Z)", read(WEB), flags=re.M | re.S)
+    own = re.sub(r"^#(?=#)", "", part.group(1), flags=re.M).strip() if part else ""
+    left = []
+    if own != text.strip():
+        a, b = text.strip().splitlines(), own.splitlines()
+        at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        left.append(f"{WEB} and {REVIEW} review by different texts, from line {at + 1}: {(a + [''])[at][:60]!r}")
+    if not apps.strip():
+        left.append(f"{REVIEW} does not say where the apps' two test addresses are")
+    left += [f"{rel} does not lead to docs/review.md" for rel in (BLOCK, FLOW, "install.py", "INSTALL.md") if "docs/review.md" not in read(rel)]
+    return left
+
+
 def main() -> int:
     apps = version(BLOCK, rf"^Policy version: {NUMBER} \(")
     web = version(WEB, rf"^เวอร์ชัน {NUMBER} · ")
@@ -86,9 +108,9 @@ def main() -> int:
     if web.split(".")[:2] != apps.split(".")[:2]:
         left.append(f"{WEB} says {web}, the Working Policy says {apps}: a rule changed in one of them only")
     left += notes(web)
-    for rel in (BLOCK, "files/docs/WORKFLOW-UI.md", "files/docs/WORKFLOW-RELEASE.md"):
+    for rel in (BLOCK, REVIEW, "files/docs/WORKFLOW-UI.md", "files/docs/WORKFLOW-RELEASE.md"):
         left += [line for line in ask(rel) if " asks with " not in line]
-    left += ask(FLOW) + ask(WEB)
+    left += ask(FLOW) + ask(WEB) + review()
     left += [f"{rel} contains {bad}, which breaks the page it is put into" for rel in (WEB, NOTES) if (ROOT / rel).exists() for bad in ("</script", "<!--") if bad in read(rel)]
 
     print(f"Working Policy {apps} · web file {web} · {'NOT DONE' if left else 'ok'}")

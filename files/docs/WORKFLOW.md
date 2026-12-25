@@ -1,6 +1,6 @@
 # WORKFLOW v4.6 — read before any task that changes code, UI, config or docs, and again after the chat was compacted
 
-Read more only when it applies: docs/WORKFLOW-UI.md (visible UI change, or a guide to make) · docs/WORKFLOW-RELEASE.md (change to the running app, §8).
+Read more only when it applies: docs/WORKFLOW-UI.md (visible UI change, or a guide to make) · docs/WORKFLOW-RELEASE.md (change to the running app, §8) · docs/review.md (the user typed `review` or `review #12`).
 
 ## 1. Session capability check (first step; what is missing goes into the Execution Plan, §9)
 Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge · choice card with buttons.
@@ -17,7 +17,7 @@ Missing optional capability → continue and report the limitation. Missing mand
 
 ## 2. Topology
 - Main session = Coordinator + Developer. All implementation, search and exploration happen here.
-- Thread = a background run the agent opens (the app's Threads); same rules as a subagent: Execution Plan first, never `fork` for a review; model and effort per the app's Models settings. Threads/subagents only for review, L analysis and escalation (core §3).
+- Thread = a background run the agent opens (the app's Threads); same rules as a subagent: Execution Plan first, never `fork` for a review; model and effort per the app's Models settings. Threads/subagents only for review, L analysis, escalation and the roles of a `review` (core §3).
 - Reviewer = the `reviewer` agent (tools Read, Grep, Glob — it cannot edit files or run commands) when custom agents are supported; else a fresh Thread or subagent. Without either: Review Brief (§7) + the user opens a new chat with it.
 
 ## 3. Workflow by tier
@@ -80,6 +80,7 @@ As M, plus:
 - Scope: requirement compliance, acceptance criteria, correctness, business logic, security, data integrity, regression risk, error handling, performance, maintainability, test coverage. Outside the diff only for regression risk.
 - The reviewer does not rewrite the implementation, add requirements, change design, judge aesthetics or ask for screenshots. Missing test output, or output that does not match the diff → High ("tests not verified"). In every round: a test or check that is gone, skipped or easier to pass than before, with nothing agreed behind it → High ("check loosened"). When the design rather than the code is the problem, the reviewer states "wrong approach" explicitly (this triggers escalation, core §3).
 - Severity: Critical (security, data loss, system failure) · High (requirement, business logic, significant regression) · Medium (quality, maintainability) · Low (suggestion). A release that breaks a §8 safe-release rule (no way back, a data change the previous version cannot run with, a data change with no restore point, or a preview or test site that can reach production data or real people) = High. Critical and High block the merge; Low is reported, never a reason to widen scope.
+- The user's word `review` is something else (docs/review.md): it tries the project on the test site and proposes what to do next. Neither stands in for the other.
 - Review Brief (for a user-opened review chat): the package above + "Review only. Report findings by severity with file:line; say 'wrong approach' if the design is the problem. Do not implement."
 
 ## 8. PR, merge & deployment
@@ -124,14 +125,15 @@ As M, plus:
 - Waiting for the user — one form in every project and every chat. The user has to approve, choose or answer → that stands last in the message, once, and always looks the same.
   - Buttons first, every time. The chat can show a choice card (a question with buttons: the decision card of a project, AskUserQuestion in Claude Code) → a message says what is ready and holds the link to try, and the card comes right after it: one question that names the job, 2 to 4 buttons, and under each button one line on what happens when it is pressed.
     - Go live, "ขึ้น<what>บนเว็บจริงไหม": `deploy` ขึ้นเว็บจริงทันที · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน · `ยังไม่ขึ้น` พักไว้ จนกว่าจะบอกให้ทำต่อ. The job has a switch → a fourth may stand after `deploy`: `deploy แต่ปิดไว้` ขึ้นเว็บจริง แต่ลูกค้ายังไม่เห็น.
-    - A mockup, or a preview that more work follows, "<what>แบบนี้โอเคไหม": `approve` เริ่มทำของจริง ลองได้ที่เว็บทดสอบ ยังไม่ขึ้นเว็บจริง · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน.
+    - A mockup, or a preview that more work follows, "<what>แบบนี้โอเคไหม": `approve` อนุมัติ<ภาพนี้ / งาน #12> เริ่มทำของจริง ลองได้ที่เว็บทดสอบ ยังไม่ขึ้นเว็บจริง · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน. The word is the same at every step, so the line under it always starts with what is approved.
+    - The end of a `review` (docs/review.md), "เริ่ม Brief ข้อไหนก่อน": one button for each proposal, the first one recommended · `พักไว้`.
     - Any other choice: one button for each way, the recommended one first, with its reason.
   - This chat has no buttons → the message ends with this block, always these lines in this order, and nothing after it:
 
     👉 **รอคุณ: <what waits, in a few words>**
     - **ลองก่อน:** <the link, and how many screens there are to follow>
     - **ถ้าโอเค พิมพ์:** `<approve / deploy>`
-    - **พิมพ์แล้ว:** <what happens then>
+    - **พิมพ์แล้ว:** <what is approved, and what happens then>
     - **ถ้าไม่โอเค:** บอกว่าอยากแก้ตรงไหน
 
     Nothing to try → no line ลองก่อน. A choice between ways → in place of the four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that goes live never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, with one example of an answer under it.
@@ -180,4 +182,4 @@ As M, plus:
 
 ## 11. Policy updates
 - Auto-update (core §0): fetch `https://raw.githubusercontent.com/fk01/working-policy/main/files/CLAUDE.policy-block.md` (or clone the repo) and compare `Policy version`. Newer (compare number by number: 3.10 is newer than 3.9) → run INSTALL.md as its own S PR before the task's own branch, then re-read CLAUDE.md and this file from that branch and follow them at once. The PR waits for "deploy" like every job: name it in the message that asks for the task's own, so one word covers both. An install PR is open already → use that one, never open a second (INSTALL.md). Same or older → continue silently. Fetch fails → "policy update check skipped: <reason>" in the report; never block the task on it. Never downgrade.
-- A new version replaces only the block between `<!-- BEGIN WORKING POLICY -->` and `<!-- END WORKING POLICY -->` in CLAUDE.md and replaces docs/WORKFLOW*.md whole. Project facts and Project notes are kept; old policy text is never kept; a repeated install must not duplicate anything. The PR description lists every rule changed.
+- A new version replaces only the block between `<!-- BEGIN WORKING POLICY -->` and `<!-- END WORKING POLICY -->` in CLAUDE.md and replaces docs/WORKFLOW*.md and docs/review.md whole. Project facts and Project notes are kept; old policy text is never kept; a repeated install must not duplicate anything. The PR description lists every rule changed.

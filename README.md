@@ -17,7 +17,7 @@
 อัปเดต Working Policy จาก github.com/fk01/working-policy ทำตาม INSTALL.md ในนั้น
 ```
 
-agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้พิมพ์ `deploy` ก่อน merge
+agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้พิมพ์ `deploy` ก่อน merge
 
 ## แก้ policy
 
@@ -35,6 +35,7 @@ agent จะ clone repo นี้ รัน `install.py` (แทนที่ blo
 - `files/docs/WORKFLOW.md` — workflow หลัก agent อ่านทุกงาน dev
 - `files/docs/WORKFLOW-UI.md` — mockup และการตรวจ UI อ่านเฉพาะงานที่หน้าจอเปลี่ยน
 - `files/docs/WORKFLOW-RELEASE.md` — 2 เว็บ (เว็บจริงกับเว็บทดสอบ), โควตาแบบฟรี, admin page และการปล่อยงานให้ปลอดภัย อ่านเฉพาะงานที่แก้แอปที่ใช้งานอยู่
+- `files/docs/review.md` — วิธีรีวิวโปรเจกต์ เมื่อพิมพ์ `review` หรือ `review #12` อ่านเฉพาะตอนนั้น ส่วนแรกเหมือนกับหัวข้อสุดท้ายของ `web/policy.md` ทุกคำ
 - `files/design/base.DESIGN.md` — design ตั้งต้นของทุกโปรเจค
 - `files/.claude/agents/reviewer.md` — reviewer agent แบบ read-only
 - `files/.claude/settings.json` — คำสั่งที่อนุญาตล่วงหน้า / ห้าม
