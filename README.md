@@ -17,7 +17,7 @@
 อัปเดต Working Policy จาก github.com/fk01/working-policy ทำตาม INSTALL.md ในนั้น
 ```
 
-agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้สั่ง `deploy` ก่อน merge
+agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md, design/base.DESIGN.md และ design/mock-shell/, merge .claude/settings.json) เปิด PR แล้วรอให้สั่ง `deploy` ก่อน merge
 
 ## แก้ policy
 
@@ -38,6 +38,8 @@ agent จะ clone repo นี้ รัน `install.py` (แทนที่ blo
 - `files/docs/WORKFLOW-RELEASE.md` — 2 เว็บ (เว็บจริงกับเว็บทดสอบ), โควตาแบบฟรี, admin page และการปล่อยงานให้ปลอดภัย อ่านเฉพาะงานที่แก้แอปที่ใช้งานอยู่
 - `files/docs/review.md` — วิธีรีวิวโปรเจกต์ เมื่อพิมพ์ `review` หรือ `review #12` อ่านเฉพาะตอนนั้น ส่วนแรกเหมือนกับ `web/review.md` ทุกคำ ส่วนท้ายบอกว่าในแอปแต่ละอย่างอยู่ที่ไหน
 - `files/design/base.DESIGN.md` — design ตั้งต้นของทุกโปรเจค
+- `files/design/mock-shell/` — โครงหน้า mock ไฟล์เดียวกันทุกโปรเจค แต่ละ mock เติมแค่ข้อมูล ภาพ และจอแอป วิธีเติมอยู่ใน `README.md` ข้างใน
+- `tests/mock-shell.cjs` — เปิดโครงหน้า mock ด้วยข้อมูลตัวอย่าง แล้วกดทุกอย่างที่คนกดได้ ใช้ตอนแก้โครง
 - `files/.claude/agents/reviewer.md` — reviewer agent แบบ read-only
 - `files/.claude/settings.json` — คำสั่งที่อนุญาตล่วงหน้า / ห้าม
 - `install.py` — ตัวติดตั้ง idempotent รันซ้ำได้

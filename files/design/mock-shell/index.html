@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Mock</title>
+<meta name="mock-shell" content="1">
+<meta name="claude:search" content="หน้า mock ของแอป ดูทีละจอ ลองกดเอง แล้วตอบ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<!-- โครงหน้า mock กลาง ใช้ไฟล์เดียวกันทุกโปรเจค ห้ามแก้ในโปรเจค เนื้อหาอยู่ใน mocks.json และ <เลข>/mock.json -->
+<style>
+:root{color-scheme:light;--ground:#ececea;--card:#fff;--soft:#f5f5f3;--ink:#121212;--mute:#575757;--line:#d2d2ce;--red:#c8270a;--green:#12602e;--mint:#e1f2e5}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Thai",system-ui,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+button,a{color:inherit;font:inherit}
+:focus-visible{outline:3px solid #1b5fd0;outline-offset:2px}
+code{font:600 1em/1 "IBM Plex Sans Thai",ui-monospace,monospace;white-space:nowrap}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;border:1px solid var(--ink);border-bottom-width:3px;border-radius:10px;background:var(--card);font-weight:600;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer}
+.key:active,.key[aria-pressed=true],.key[aria-current=true]{background:var(--ink);color:#fff}
+@media (hover:hover){.key:not([aria-pressed=true],[aria-current=true],:active):hover{background:var(--soft)}#menu a:not([aria-current]):hover{background:var(--soft)}}
+.keys{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.keys>span{color:var(--mute)}
+/* ที่เดียวกันทุกโปรเจค: เมนู หัวเรื่อง ทำตามภาพ ลองกดเอง ตอบ */
+#menu{position:fixed;inset:0;z-index:20;background:var(--card);overflow:auto;overscroll-behavior:contain}
+#menu h2{padding:24px 16px 4px;font-size:15px;line-height:1.5;font-weight:600;color:var(--mute)}#menu h2.wait{color:var(--red)}
+#menu a{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;min-height:48px;padding:12px 16px;line-height:1.5;text-decoration:none}
+#menu a>b{font-weight:600;font-variant-numeric:tabular-nums}#menu small{display:block;font-size:14px;color:var(--mute)}
+#menu [aria-current]{background:var(--ink);color:#fff}#menu [aria-current] small{color:#d5d5d5}
+.app{display:flex;align-items:center;gap:12px;min-width:0;font-weight:700;font-size:17px;line-height:1.4}
+.app>:first-child{flex:none;width:32px;height:32px;border-radius:8px;object-fit:cover}.app i{display:grid;place-items:center;background:var(--app,#121212);color:#fff;font-style:normal}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px}
+#bar p{align-self:center;min-height:44px;display:grid;align-items:center;font-weight:600;line-height:1.4}
+#bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 16px;background:var(--ground);border-bottom:1px solid var(--line)}
+main{min-width:0}.in{max-width:1080px;padding:24px 16px 64px}
+.head{display:grid;gap:12px}h1{font-size:28px;line-height:1.35;font-weight:700;text-wrap:balance}h1 span{display:inline-block}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:var(--mute)}
+.st{padding:4px 12px;border-radius:99px;background:var(--ground);border:1px solid currentColor;color:var(--mute);font-weight:600;font-size:15px;line-height:1.5}.st.wait{background:var(--red);border-color:var(--red);color:#fff}.st.ok{background:var(--mint);color:var(--green)}
+.why{max-width:64ch;font-size:17px}.note{color:var(--mute)}
+section{padding-top:48px}section>h2{font-size:22px;line-height:1.4;font-weight:700}.sub{max-width:70ch;margin-top:4px}
+.toc{margin-top:16px}
+/* ทำตามภาพ */
+.steps{position:relative;container-type:inline-size;margin-top:16px}
+.steps>ol{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px;padding-right:32px}
+.step{display:grid;grid-template-rows:auto auto;align-content:start;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;scroll-margin:88px}
+.step.on{outline:3px solid var(--ink)}
+.hd{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 12px 12px;line-height:1.5}.hd>b{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600}
+.hd h3{font-size:17px;line-height:1.6;font-weight:600}.hd small{display:block;font-size:15px;color:var(--mute)}
+.hd em{display:block;margin-top:4px;font-style:normal;font-size:15px;color:var(--green)}.hd em b{font-weight:600}
+.look .hd>b{background:var(--green)}
+.shot{position:relative;overflow:hidden;align-self:start;border-top:1px solid var(--line);background:var(--soft)}.shot img{position:absolute;display:block;max-width:none}
+.shot.up::before,.shot.dn::after{content:"";position:absolute;z-index:1;left:0;right:0;height:16px;pointer-events:none}.shot.up::before{top:0;background:linear-gradient(#0003,#0000)}.shot.dn::after{bottom:0;background:linear-gradient(#0000,#0003)}
+.hit,.see{position:absolute;z-index:2;padding:0;border:3px solid var(--red);border-radius:10px;background:none;box-shadow:0 0 0 2px #fff,inset 0 0 0 1px #fff}.hit{cursor:pointer}.see{border:3px dashed var(--green);pointer-events:none}
+.topic{grid-column:1/-1;padding-top:16px;font-size:19px;line-height:1.5;font-weight:700;scroll-margin:88px}.topic small{display:block;font-size:16px;font-weight:400}
+.go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}.go .key{color:var(--ink);border-color:#fff}
+.end{align-self:start;display:grid;gap:12px;padding:16px;border-radius:12px;border:2px solid var(--ink);background:var(--card)}.end h3{font-size:19px;line-height:1.5}
+.wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.wire .halo{stroke:var(--ground);stroke-width:8;stroke-linecap:butt}
+@container (min-width:600px){.steps>ol{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.step.wide{grid-column:span 2}}
+@container (min-width:880px){.steps>ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ลองกดเอง */
+.pick{display:grid;gap:12px;margin-top:16px}
+.pick .sets{display:flex;flex-wrap:wrap;gap:12px 24px}
+.stage{display:flex;flex-wrap:wrap;gap:24px 32px;margin-top:16px}
+.view{min-width:0}.view>p{display:flex;flex-wrap:wrap;gap:0 12px;margin-bottom:8px;font-weight:600}.view>p span{font-weight:400;color:var(--mute)}
+.frame{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-radius:24px}.frame.pc{border-radius:12px}.side{overflow-x:auto;overscroll-behavior-x:contain}
+.frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+.mark{position:absolute;z-index:2;display:grid;place-items:center;width:28px;height:28px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:6px;background:var(--red);color:#fff;font-weight:600;font-size:15px;line-height:1;pointer-events:none}
+.view .keys{margin-top:12px}
+/* ตัวเลขที่ควรได้ เงื่อนไข ตอบ */
+.tb{margin-top:16px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse}th,td{padding:12px 16px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}thead th{border-top:0;color:var(--mute);font-weight:600}tbody th{font-weight:600}
+.rows{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}.rows>li{padding:12px 16px}.rows>li+li{border-top:1px solid var(--line)}
+.ans>li{display:grid;gap:4px 24px;padding:16px}.ans b{font-size:17px}.ans code{padding:4px 8px;border-radius:6px;background:var(--ground)}
+.old{display:block;width:100%;height:calc(100vh - 61px);border:0;background:#fff}
+.bad{display:grid;gap:16px;justify-items:start;max-width:64ch;padding:24px 0;overflow-wrap:anywhere}.lost{position:absolute;inset:0;display:grid;place-items:center;padding:16px;color:var(--mute);text-align:center}
+@media (min-width:600px){.ans>li{grid-template-columns:128px minmax(0,1fr)}}
+@media (max-width:959px){
+#menu{visibility:hidden}#menu.open{visibility:visible}
+#bar .key{flex:1 1 auto;padding-inline:8px;font-size:15.5px}
+}
+@media (min-width:960px){
+body{display:grid;grid-template-columns:264px minmax(0,1fr)}
+#menu{right:auto;width:264px;border-right:1px solid var(--line)}main{grid-column:2}
+.mh .key,#bar .m,.head .app{display:none}
+#bar{padding:8px 32px}.in{padding:32px 32px 64px}h1{font-size:34px}section>h2{font-size:26px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<script src="back.js"></script>
+<script>
+'use strict';
+const STATE = {wait: 'รอคุณดู', ok: 'โอเคแล้ว', live: 'ขึ้นเว็บจริงแล้ว'};
+const PARTS = [['guide', 'ทำตามภาพ'], ['try', 'ลองกดเอง'], ['answer', 'ตอบ']];
+const PHONE = 390, PC = 1280, SIZE = {phone: 'มือถือ', pc: 'คอม'};
+let D, cur, M, T; // mocks.json, the mock on the screen, its mock.json, what is chosen under ลองกดเอง
+
+// every word of the data goes in as text, never as HTML; `word` in backticks becomes a code word
+const el = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (typeof v === 'function') e.addEventListener(k, v); else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  e.append(...kids.flat(9).filter(k => k != null && k !== false && k !== ''));
+  return e;
+};
+const words = s => String(s ?? '').replace(/(\d) (?=\S)/g, '$1\u00a0').split('`').map((x, i) => i % 2 ? el('code', null, x) : x);
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const key = (label, click, more) => el('button', {type: 'button', class: 'key', click, ...more}, label);
+const load = async f => { let why; try { const r = await fetch(f, {cache: 'no-cache'}); if (r.ok) return await r.json(); why = r.status; } catch (e) { why = e.message; } throw Error(`${f}: ${why}`); };
+const full = (u, part = '') => { u.searchParams.set('back', `${location.pathname}${location.search}#m${cur.id}${part}`); return u.pathname + u.search + u.hash; };
+const web = (u, at = location.href) => { try { const x = new URL(u, at); if (/^https?:$/.test(x.protocol)) return x; } catch {} throw Error(`ที่อยู่นี้เปิดไม่ได้ ${u}`); }; // an address of the data is a page, never a script
+const state = m => STATE[m.state] ? m.state : 'wait'; // a line of mocks.json that is written wrong stays in sight, and says so when it is opened
+const app = () => el('p', {class: 'app'}, D.icon ? el('img', {src: D.icon, alt: ''}) : el('i', {'aria-hidden': 'true'}, [...D.app][0]), el('span', null, D.app));
+
+/* ---------- menu ---------- */
+const openMenu = on => { const m = $('#menu'); m.classList.toggle('open', on); document.body.classList.toggle('lock', on); $('main').inert = on; if (on) ($('[aria-current]', m) || $('a', m) || $('.key', m)).focus(); else $('#bar .m')?.focus(); };
+const menu = () => el('nav', {id: 'menu', 'aria-label': 'mock ทั้งหมด'}, el('div', {class: 'mh'}, app(), key('ปิด', () => openMenu(false))),
+  Object.entries(STATE).map(([s, name]) => { const list = D.mocks.filter(m => state(m) === s); return list.length ? [el('h2', {class: s}, name), el('ul', null, list.map(m => el('li', null, el('a', {href: '#m' + m.id, 'aria-current': m === cur && 'page', click: () => openMenu(false)}, el('b', null, m.id), el('span', null, m.title || 'ไม่มีชื่อ', m.date && el('small', null, m.date))))))] : null; }));
+
+/* ---------- ทำตามภาพ ---------- */
+// a picture is cut to the part around its frame, so that one step fits one look; the frame is given in pixels of the picture
+const looks = s => !s.look ? [] : Array.isArray(s.look[0]) ? s.look : [s.look];
+const boxes = s => [s.press, ...looks(s)].filter(Boolean), ends = (s, i) => boxes(s).length ? [Math.min(...boxes(s).map(b => b[i])), Math.max(...boxes(s).map(b => b[i] + b[i + 2]))] : [0, 0];
+const cut = (s, room, row = [s]) => { // row: the pictures it can stand beside: those of one size are all as tall as the tallest of them
+  const [W, H] = s.size, wide = W > H, need = (q, i) => ends(q, i)[1] - ends(q, i)[0] + 48; // frames that stand far apart → a bigger part, so that none is left out
+  const w = wide ? Math.min(W, Math.max(room / .6, 480, need(s, 0))) : W, h = Math.min(H, Math.max(w * (wide ? (room < 440 ? 1.05 : .7) : 1.42), ...row.filter(q => String(q.size) === String(s.size)).map(q => need(q, 1))));
+  const place = (size, all, i) => { const [a, z] = ends(s, i); return z + Math.min(24, size * .05) <= size ? 0 : Math.max(0, Math.min(all - size, (a + z) / 2 - size / 2)); };
+  return [place(w, W, 0), place(h, H, 1), w, h];
+};
+const fit = shot => {
+  const s = shot.step, [x, y, w, h] = cut(s, shot.clientWidth, $('.steps').clientWidth < 600 ? [s] : $$('.shot').map(e => e.step)), pc = (a, b) => a / b * 100 + '%', k = shot.clientWidth / w;
+  shot.style.aspectRatio = `${w} / ${h}`; shot.classList.toggle('up', y > 1); shot.classList.toggle('dn', y + h < s.size[1] - 1);
+  const img = $('img', shot); Object.assign(img.style, {width: pc(s.size[0], w), left: pc(-x, w), top: pc(-y, h)});
+  // the frame stands a little outside the button, so that it covers none of its words
+  for (const [e, b, air] of [[$('.hit', shot), s.press, 6], ...$$('.see', shot).map((e, i) => [e, looks(s)[i], 4])]) if (e) { const l = Math.max(2, (b[0] - x) * k - air), t = Math.max(2, (b[1] - y) * k - air); Object.assign(e.style, {left: l + 'px', top: t + 'px', width: Math.min(shot.clientWidth - 2, (b[0] + b[2] - x) * k + air) - l + 'px', height: Math.min(h * k - 2, (b[1] + b[3] - y) * k + air) - t + 'px'}); }
+  shot.cut = [x, y, w, h];
+};
+// where the line leaves the frame: the height at which it runs over the least of the picture (no button, no word)
+const quiet = shot => {
+  const s = shot.step, img = $('img', shot), b = s.press || looks(s)[0]; if (!b || !img.naturalWidth) return null;
+  try {
+    const k = 360 / s.size[0], W = 360, H = Math.round(s.size[1] * k), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, W, H); const p = g.getImageData(0, 0, W, H).data, x0 = Math.min(W - 2, Math.ceil((b[0] + b[2]) * k) + 4);
+    const ink = y => { let n = 0; for (let r = y - 3; r <= y + 3; r++) for (let x = x0; x < W - 1; x++) { const i = (r * W + x) * 4; if (r >= 0 && r < H) n += Math.abs(p[i] - p[i + 4]) + Math.abs(p[i + 1] - p[i + 5]) + Math.abs(p[i + 2] - p[i + 6]) > 60; } return n; };
+    const t = b[1] * k, e = t + b[3] * k, mid = (t + e) / 2; let best = [Infinity, mid];
+    for (let y = Math.round(t + 6); y <= e - 6; y++) best = [[ink(y) + Math.abs(y - mid) * .05, y], best].sort((q, r) => q[0] - r[0])[0];
+    const under = ink(Math.round(e + 6)); if (under + 4 < best[0]) return 'under';
+    return best[1] / k;
+  } catch { return null; }
+};
+const bend = p => p.reduce((d, [x, y], i) => { const n = p[i + 1], [a, b] = p[i - 1] || [], k = (u, v) => Math.sign(u - v) * Math.min(10, Math.abs(u - v) / 2); return !i ? `M${x} ${y}` : !n ? `${d}L${x} ${y}` : `${d}L${x - k(x, a)} ${y - k(y, b)}Q${x} ${y} ${x + k(n[0], x)} ${y + k(n[1], y)}`; }, '');
+const wires = g => {
+  const o = g.getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return {l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, m: (r.top + r.bottom) / 2 - o.top}; };
+  const li = $$('ol>li:not(.topic)', g), end = Math.max(...li.map(x => box(x).r));
+  $('.wire', g).innerHTML = li.slice(1).map((z, i) => {
+    const a = li[i]; if (z.previousElementSibling.matches('.topic')) return '';
+    const A = box(a), Z = box(z), shot = $('.shot', a), hit = $('.hit', a), f = box(hit || $('.see', a) || shot || a), band = !shot, y = Z.t + 26, on = Z.l + 26, X = A.r > end - 2 ? A.r + 16 : A.r + 24;
+    let out = [hit ? f.r + 5 : A.r, f.m]; if (hit) { const q = shot.quiet ??= quiet(shot) ?? 'mid', S = box(shot), [, cy, , ch] = shot.cut || []; if (q === 'under') out = [f.r - 6, f.b + 5]; else if (q !== 'mid' && ch) out[1] = Math.max(f.t + 6, Math.min(f.b - 6, S.t + (q - cy) / ch * (S.b - S.t))); }
+    const p = band ? [[on, A.b], [on, Z.t - 5]] : Z.l > A.r ? [out, [X, out[1]], [X, y], [Z.l - 5, y]] : X > Z.r && !li.some(e => box(e).l > Z.r && box(e).t < Z.b && box(e).b > Z.t) ? [out, [X, out[1]], [X, y], [Z.r + 5, y]] : [out, [X, out[1]], [X, (Math.max(A.b, ...li.filter(e => Math.abs(box(e).t - A.t) < 2).map(e => box(e).b)) + Z.t) / 2], [on, 0], [on, Z.t - 5]].map((q, j, all) => j === 3 ? [q[0], all[2][1]] : q);
+    const [u, v] = p.at(-1), [q, w] = p.at(-2), dx = Math.sign(u - q), dy = Math.sign(v - w), head = `M${u - 9 * dx - 7 * dy} ${v - 9 * dy - 7 * dx}L${u} ${v}L${u - 9 * dx + 7 * dy} ${v - 9 * dy + 7 * dx}`;
+    return `<path class="halo" d="${bend(band ? p : [[out[0] + 3, out[1]], ...p.slice(1)])}"/><path d="${bend(p)}"/><path d="${head}"/>`;
+  }).join('');
+};
+const watch = new ResizeObserver(es => { for (const e of es) if (e.target.matches('.shot')) fit(e.target); const g = $('.steps'); if (g?.offsetWidth) wires(g); });
+const jump = (e, block = 'center', behavior = 'auto') => { e.scrollIntoView({behavior, block: e.offsetHeight > innerHeight - 176 ? 'start' : block}); if (e.matches('.step')) { e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1200); } };
+const land = (e, h = e) => { jump(e, 'start'); h.tabIndex = -1; h.focus({preventScroll: true}); }, go = to => land($('#' + to), $(`#${to} h2`)); // the keyboard and a screen reader come along
+const guide = () => {
+  let n = 0; const list = M.guide || [], steps = list.filter(s => s.img), topics = list.filter(s => s.topic), mark = s => steps.map((x, i) => x[s] ? i + 1 : 0).filter(Boolean);
+  if (!steps.length) return null;
+  const li = list.map((s, i) => {
+    if (s.topic) return el('li', {class: 'topic', id: `m${cur.id}-t${topics.indexOf(s) + 1}`}, s.topic, s.note && el('small', null, words(s.note)));
+    if (s.go) return el('li', {class: 'go'}, el('span', null, words(s.go)), s.link && el('a', {class: 'key', href: web(s.link).href, target: '_blank', rel: 'noopener'}, s.label || 'เปิดหน้านี้'));
+    n++; const shot = el('div', {class: 'shot'}, el('img', {src: `${cur.id}/${s.img}`, alt: `ภาพจอ ${n} ${String(s.do).replaceAll('`', '')}`, load: () => { shot.quiet = undefined; if (shot.isConnected) wires($('.steps')); }, error: () => shot.append(el('p', {class: 'lost'}, `ไม่มีไฟล์ ${cur.id}/${s.img}`))}), looks(s).map(() => el('span', {class: 'see'})), s.press && el('button', {type: 'button', class: 'hit', 'aria-label': 'ไปจอถัดไป', click: e => jump(e.target.closest('li').nextElementSibling)}));
+    shot.step = s;
+    return el('li', {class: `step${s.press ? '' : ' look'}${s.size[0] > s.size[1] ? ' wide' : ''}`, id: `m${cur.id}-s${n}`}, el('div', {class: 'hd'}, el('b', null, n), el('div', null, el('h3', null, words(s.do)), s.note && el('small', null, words(s.note)), s.new && el('em', null, el('b', null, 'ของใหม่ '), words(s.new)), s.see && el('em', null, el('b', null, 'ต้องเห็น '), words(s.see)))), shot);
+  });
+  const fresh = mark('new');
+  return el('section', {id: 'guide'}, el('h2', null, 'ทำตามภาพ'), el('p', {class: 'sub'}, `${steps.some(x => x.press) ? 'กดตรงกรอบแดง แล้วตามเส้นไปจอถัดไป' : 'ดูอย่างเดียว'} มี ${steps.length} จอ${fresh.length ? ` ของใหม่อยู่ที่จอ ${fresh.join(', ')}` : ''}`),
+    topics.length > 1 && el('div', {class: 'keys toc'}, topics.map((t, i) => key(t.topic, () => land($(`#m${cur.id}-t${i + 1}`))))),
+    el('div', {class: 'steps'}, el('ol', null, li, el('li', {class: 'end'}, el('h3', null, 'จบแล้ว'), el('div', {class: 'keys'}, PARTS.slice(1).filter(([id]) => id !== 'try' || M.try).map(([id, name]) => key(name, () => go(id)))))), document.createElementNS('http://www.w3.org/2000/svg', 'svg')));
+};
+
+/* ---------- ลองกดเอง ---------- */
+const inside = u => web(u, new URL(cur.id + '/', location.href)), src = v => inside(v.src.replaceAll('{case}', T.case?.id ?? '')); // a file in the folder of this mock
+const group = (name, list, on, pick) => list.length > 1 && el('div', {class: 'keys', role: 'group', 'aria-label': name}, name === (M.try.casesName || 'กรณี') && el('span', null, name), list.map(x => key(x.name, () => { pick(x); stage(); }, {'aria-pressed': String(x === on)})));
+const view = (v, room, height) => {
+  const pc = T.size === 'pc', w = pc ? (room < 720 ? PC * .6 : Math.min(room, PC)) : Math.min(room, PHONE), real = pc ? PC : Math.max(360, w), k = w / real, h = pc ? 800 * k : height;
+  const f = el('iframe', {src: src(v).href, title: `${v.name} ${cur.title}`, loading: 'lazy', style: `width:${real}px;height:${h / k}px;transform:scale(${k})`});
+  const box = el('div', {class: 'frame ' + T.size, style: `width:${w + 4}px;height:${h + 4}px`}, f); box.k = k; box.view = v;
+  return el('div', {class: 'view'}, el('p', null, v.name, el('span', null, v.old ? 'เอาไว้เทียบ' : 'กดลองได้')), pc && room < 720 ? el('div', {class: 'side', style: `width:${room}px`}, box) : box,
+    el('div', {class: 'keys'}, key('เริ่มใหม่', () => { f.src = src(v).href; }), el('a', {class: 'key', href: full(src(v), '-try')}, 'เปิดเต็มจอ')));
+};
+const stage = () => {
+  const s = $('#stage'); if (!s) return;
+  const t = M.try, room = s.clientWidth, height = Math.round(Math.max(480, Math.min(innerHeight * (room < 600 ? .72 : 1) - (room < 600 ? 0 : 160), 760))), two = t.old && T.size === 'phone' && room >= 2 * (PHONE + 4) + 32;
+  const all = two ? t.views : [...t.views, ...(t.old ? [t.old] : [])]; if (!all.includes(T.view)) T.view = all[0];
+  s.shape = [room, two].join();
+  try { sessionStorage.setItem(kept(), JSON.stringify([T.case?.id, T.view.name, T.size])); } catch {}
+  const had = document.activeElement?.closest('#stage .pick .key'), of = k => k.parentNode.getAttribute('aria-label') + k.textContent;
+  s.replaceChildren(el('div', {class: 'pick'}, group(t.casesName || 'กรณี', t.cases || [], T.case, x => { T.case = x; }), el('div', {class: 'sets'}, group('แบบ', all, T.view, x => { T.view = x; }), group('ขนาดจอ', (t.sizes || ['phone']).map(z => sizes[z]), sizes[T.size], x => { T.size = x.id; }))), el('div', {class: 'stage'}, (two ? [t.old, T.view] : [T.view]).map(v => view(v, room - 4, height))));
+  if (had) $$('.pick .key', s).find(k => of(k) === of(had))?.focus({preventScroll: true}); // the keyboard stays on the key that was pressed
+};
+const sizes = Object.fromEntries(Object.entries(SIZE).map(([id, name]) => [id, {id, name}]));
+const restage = new ResizeObserver(() => { const s = $('#stage'); if (s && s.shape && s.clientWidth !== +s.shape.split(',')[0]) stage(); });
+const kept = () => `mock ${location.pathname} ${cur.id}`; // what was chosen, for the way back from เปิดเต็มจอ
+const tryIt = () => {
+  const t = M.try; if (!t) return null;
+  if (t.link) return el('section', {id: 'try'}, el('h2', null, 'ลองกดเอง'), el('p', {class: 'sub'}, words(t.note || (M.guide ? 'เปิดเว็บทดสอบ แล้วกดตามภาพข้างบน' : 'เปิดเว็บทดสอบ แล้วลองกดดู'))), el('p', {class: 'pick'}, el('a', {class: 'key', href: web(t.link).href, target: '_blank', rel: 'noopener', style: 'justify-self:start'}, t.label || 'เปิดเว็บทดสอบ')));
+  if (t.old) Object.assign(t.old, {old: true, name: t.old.name || 'แบบเดิม'});
+  T = {view: t.views[0], case: (t.cases || [])[0], size: (t.sizes || ['phone'])[0]};
+  if (location.hash.endsWith('-try')) try { const [c, v, z] = JSON.parse(sessionStorage.getItem(kept())) || []; T.case = t.cases?.find(x => x.id === c) || T.case; T.view = [...t.views, t.old].find(x => x?.name === v) || T.view; if (t.sizes?.includes(z)) T.size = z; } catch {}
+  return el('section', {id: 'try'}, el('h2', null, 'ลองกดเอง'), el('p', {class: 'sub'}, words(t.note || 'กดในจอได้เลย กดพลาดก็ไม่เป็นไร')), el('div', {id: 'stage'}));
+};
+// the number of a screen stands on the same button in the app that can be pressed
+const marks = () => {
+  for (const box of $$('.frame')) {
+    const f = $('iframe', box); let doc; try { doc = f.contentDocument; } catch { continue; } if (!doc?.body) continue;
+    (box.view.marks || []).forEach((m, i) => {
+      if (m.case && m.case !== T.case?.id) return;
+      let e = box.querySelector(`[data-m="${i}"]`), t, root = doc; try { for (const q of m.at.split('>>>')) { if (t) root = t.shadowRoot; t = root.querySelector(q.trim()); } } catch { t = null; }
+      const r = t?.getBoundingClientRect(), W = f.clientWidth, H = f.clientHeight, seen = r && r.width && r.bottom > 0 && r.top < H && t.contains(root.elementFromPoint(Math.min(W - 1, Math.max(0, r.left + r.width / 2)), Math.min(H - 1, Math.max(0, r.top + r.height / 2))));
+      if (!seen) return e?.remove();
+      if (!e) box.append(e = el('span', {class: 'mark', 'data-m': i}, m.n));
+      e.style.left = Math.max(16, r.left * box.k) + 'px'; e.style.top = Math.max(16, r.top * box.k) + 'px';
+    });
+  }
+};
+setInterval(() => document.visibilityState === 'visible' && marks(), 250);
+
+/* ---------- ตัวเลขที่ควรได้ เงื่อนไข ตอบ ---------- */
+const table = t => t && el('section', {id: 'table'}, el('h2', null, t.title || 'ตัวเลขที่ควรได้'), el('div', {class: 'tb'}, el('table', null, el('thead', null, el('tr', null, t.head.map(x => el('th', {scope: 'col'}, words(x))))), el('tbody', null, t.rows.map(r => el('tr', null, r.map((x, i) => el(i ? 'td' : 'th', i ? null : {scope: 'row'}, words(x)))))))));
+const rules = r => r?.length ? el('section', {id: 'rules'}, el('h2', null, 'เงื่อนไข'), el('ul', {class: 'rows'}, r.map(x => el('li', null, words(x))))) : null;
+const answer = () => {
+  const word = M.word || 'approve', many = M.try?.views?.length > 1, done = cur.state !== 'wait';
+  const chat = `กด${many ? 'แบบที่เลือก' : ` \`${word}\` `}ในแชท ถ้าไม่มีปุ่ม พิมพ์ตามที่แชทบอก`; // the chat knows the number of the job, this page does not
+  const rows = done ? [[STATE[cur.state], 'ไม่ต้องตอบแล้ว'], ['อยากเปลี่ยนอีก', 'บอกในแชท จะได้ mock ใหม่มาอีกอัน อันนี้เก็บไว้เทียบ']]
+    : [['โอเคแล้ว', `${chat} แล้ว${word === 'deploy' ? 'ขึ้นเว็บจริง' : ' agent จะเริ่มทำ ยังไม่ขึ้นเว็บจริง'}`], ['อยากแก้', `บอกเลขจอในแชท เช่น จอ 2 ปุ่มใหญ่ไป${M.try && !M.try.link ? ' หรือกด เปิดเต็มจอ แล้วคอมเมนต์ตรงจุดนั้น' : ''}`], ['ยังไม่ว่าง', 'ไม่ต้องทำอะไร งานนี้รอ เว็บจริงไม่เปลี่ยน']];
+  return el('section', {id: 'answer'}, el('h2', null, 'ตอบ'), el('ul', {class: 'rows ans'}, rows.map(([a, b]) => el('li', null, el('b', null, a), el('span', null, words(b))))));
+};
+
+/* ---------- the page ---------- */
+const spy = () => { const on = PARTS.map(p => $('#' + p[0])).filter(Boolean).findLast(e => e.getBoundingClientRect().top < innerHeight * .4) || $('#guide,#try,#answer'), end = innerHeight + scrollY > document.documentElement.scrollHeight - 4; $$('#bar [data-to]').forEach(k => k.setAttribute('aria-current', String((end ? 'answer' : on?.id) === k.dataset.to))); };
+// every field README.md asks for: what is missing or written wrong is named, so that no part falls away in silence
+const wrong = (file, fields) => { const bad = fields.filter(f => !f[0]).map(f => f[1]); if (bad.length) throw Error(`${file}: ${bad.join(', ')}`); };
+const checkLine = () => wrong('mocks.json', [[/^\d\w*$/.test(cur.id), 'id'], [cur.title, 'title'], [STATE[cur.state], `state ใช้ได้แค่ ${Object.keys(STATE).join(' ')}`], [D.mocks.filter(m => String(m.id) === String(cur.id)).length === 1, `id ${cur.id} มีมากกว่า 1 บรรทัด`]]);
+const checkMock = () => {
+  const box = (b, [w, h]) => Array.isArray(b) && b.length === 4 && b.every(Number.isFinite) && Math.min(...b) >= 0 && b[0] + b[2] <= w + 1 && b[1] + b[3] <= h + 1, t = !M.try?.link && M.try, b = M.table; // a frame lies inside its picture
+  wrong(cur.id + '/mock.json', [[M.why, 'why'], [['approve', 'deploy', undefined].includes(M.word), 'word'],
+    ...(M.guide || []).flatMap((s, i) => { const size = s.size?.length === 2 && s.size.every(Number.isFinite); return s.topic || s.go ? [] : [[s.img, 'img'], [size, 'size'], [s.do, 'do'], [!size || !s.press || box(s.press, s.size), 'press'], [!size || looks(s).every(b => box(b, s.size)), 'look']].map(([ok, at]) => [ok, `guide ${i + 1} ${at}`]); }),
+    ...(t ? [[t.views?.length && t.views.every(v => v.name && v.src), 'try views'], [!t.old || t.old.src, 'try old'], [(t.sizes || []).every(z => SIZE[z]), 'try sizes'], [(t.cases || []).every(c => c.id != null && c.name), 'try cases']] : []),
+    [!b || b.head?.length && b.rows?.every(r => r.length === b.head.length), 'table'], [!M.rules || Array.isArray(M.rules), 'rules']]);
+  if (t) [...t.views, ...(t.old ? [t.old] : [])].forEach(v => inside(v.src)); // also the ones that are not on the screen yet
+};
+const parts = () => cur.open ? [el('iframe', {class: 'old', src: web(cur.open).href, title: cur.title})] : [guide(), tryIt(), table(M.table), rules(M.rules), answer()].filter(Boolean);
+const draw = body => {
+  const has = body.map(x => x.id), title = cur.title || 'ไม่มีชื่อ', whole = body[0]?.matches('.old');
+  watch.disconnect(); restage.disconnect(); document.title = `${title} | ${D.app}`;
+  const bar = el('div', {id: 'bar'}, key('เมนู', () => openMenu(true), {class: 'key m'}), whole ? el('p', null, title) : PARTS.filter(p => has.includes(p[0])).map(([to, name]) => key(name, () => go(to), {'data-to': to})));
+  const head = el('header', {class: 'head'}, app(), el('h1', null, title.split(' ').flatMap(x => [' ', el('span', null, x)])), !cur.none && el('p', {class: 'meta'}, el('span', {class: 'st ' + state(cur)}, STATE[state(cur)]), el('span', null, 'mock ' + cur.id), cur.date && el('span', null, cur.date)), M.why && el('p', {class: 'why'}, words(M.why)), !cur.none && el('p', {class: 'note'}, words(M.data || D.note || 'ภาพตัวอย่าง ข้อมูลสมมติ ยังไม่ใช่เว็บจริง')));
+  const at = $('#menu')?.scrollTop || 0; $$('#menu,main').forEach(e => e.remove()); document.body.classList.remove('lock');
+  document.body.prepend(menu(), el('main', null, bar, whole ? body : el('div', {class: 'in'}, head, body))); $('#menu').scrollTop = at;
+  if (D.color) document.documentElement.style.setProperty('--app', D.color);
+  scrollTo({top: 0, behavior: 'instant'}); $('.steps svg')?.setAttribute('class', 'wire'); $('.steps svg')?.setAttribute('aria-hidden', 'true');
+  $$('.shot,.hd').forEach(e => watch.observe(e)); if ($('.steps')) watch.observe($('.steps'));
+  if ($('#stage')) { stage(); restage.observe($('#stage')); } spy();
+};
+// a link to one screen or part: #m31-s4, #m31-try
+const spot = () => { const e = location.hash.includes('-') && (document.getElementById(location.hash.slice(1)) || document.getElementById(location.hash.split('-')[1])); if (e) { $$('.shot').forEach(fit); jump(e, e.matches('section') ? 'start' : 'center', 'instant'); } };
+// the mock the address asks for, never another one in its place; an address without a number: the one on the screen, else the newest that waits
+const wanted = () => {
+  const id = /^#m([^-]+)/.exec(location.hash)?.[1], line = D.mocks.find(m => String(m.id) === id);
+  if (line || /^\d/.test(id)) return line || {title: 'ไม่เจอ mock นี้', none: `ไม่มี mock ${id} ในหน้านี้ เลือกอันอื่นจากเมนู หรือส่งข้อความนี้ให้ agent`};
+  return (!cur?.none && cur) || D.mocks.find(m => state(m) === 'wait') || D.mocks[0] || {title: 'ยังไม่มี mock', none: 'อันแรกจะมาอยู่ที่หน้านี้'};
+};
+let turn = 0;
+const show = async () => {
+  const next = wanted(), mine = ++turn; if (next === cur) return spot();
+  let data = {}, bad; if (!next.none && !next.open) try { data = await load(next.id + '/mock.json'); } catch (e) { bad = e; }
+  if (mine !== turn) return; // another one was opened while this one was loading; until its data is here, the one on the screen stays whole
+  cur = next; M = data;
+  if (cur.none) return draw([el('div', {class: 'bad'}, el('p', null, cur.none))]);
+  try { checkLine(); if (bad) throw bad; if (!cur.open) checkMock(); draw(parts()); } catch (e) { M = {}; draw([failed(e)]); } // a field written wrong shows a message, never an empty page
+  spot();
+};
+const failed = e => el('div', {class: 'bad'}, el('p', null, `เปิดข้อมูลของ mock ไม่ได้ (${e.message}) ลองโหลดใหม่ ถ้ายังไม่ขึ้น ส่งข้อความนี้ให้ agent`), key('โหลดใหม่', () => location.reload()));
+addEventListener('scroll', () => requestAnimationFrame(spy), {passive: true});
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menu.open')) openMenu(false); });
+matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches && $('#menu.open')) openMenu(false); }); // turned round with the menu open: it stands beside the page now
+load('mocks.json').then(d => { if (!d.app || !Array.isArray(d.mocks)) throw Error('mocks.json: app, mocks'); D = d; addEventListener('hashchange', show); return show(); }).catch(e => document.body.prepend(el('main', null, el('div', {class: 'in'}, failed(e)))));
+</script>
+</body>
+</html>

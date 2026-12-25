@@ -5,7 +5,7 @@
 
 Idempotent: replaces only the marked policy block in CLAUDE.md (keeps Project facts /
 Project notes), replaces docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md
-(keeping its `model:` line) and design/base.DESIGN.md, merges
+(keeping its `model:` line), design/base.DESIGN.md and design/mock-shell/, merges
 .claude/settings.json permissions without duplicates and takes out the ones the policy
 no longer pre-allows. Makes no git changes.
 """
@@ -17,7 +17,10 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent / "files"
 ROOT = Path.cwd()
 REVIEWER = ".claude/agents/reviewer.md"
-WHOLE_FILES = ("docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE.md", "docs/review.md", REVIEWER, "design/base.DESIGN.md")
+WHOLE_FILES = (
+    "docs/WORKFLOW.md", "docs/WORKFLOW-UI.md", "docs/WORKFLOW-RELEASE.md", "docs/review.md", REVIEWER, "design/base.DESIGN.md",
+    "design/mock-shell/index.html", "design/mock-shell/back.js", "design/mock-shell/README.md",
+)
 BEGIN = "<!-- BEGIN WORKING POLICY -->"
 END = "<!-- END WORKING POLICY -->"
 GOES_LIVE_LINE = '- Goes live by itself: nothing, every job waits for "deploy" (only the user opens a risk level, WORKFLOW §8; write it here with the date)'
@@ -114,7 +117,7 @@ def main() -> int:
         changes.append("CLAUDE.md: created")
     write(claude, new)
 
-    # 2-3. workflow files, reviewer agent, design base: whole-file replace
+    # 2-3. workflow files, reviewer agent, design base, the page around every mockup: whole-file replace
     for rel in WHOLE_FILES:
         existed = (ROOT / rel).exists()
         new = read(SRC / rel)

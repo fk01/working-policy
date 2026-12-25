@@ -1,4 +1,4 @@
-# WORKFLOW v4.6 — read before any task that changes code, UI, config or docs, and again after the chat was compacted
+# WORKFLOW v4.7 — read before any task that changes code, UI, config or docs, and again after the chat was compacted
 
 Read more only when it applies: docs/WORKFLOW-UI.md (visible UI change, or a guide to make) · docs/WORKFLOW-RELEASE.md (change to the running app, §8) · docs/review.md (the user typed `review` or `review #12`).
 
@@ -25,7 +25,7 @@ Standard order for every tier: mockup → gate 1 (visible UI change) → impleme
 
 ### S
 1. Execution Plan (§9).
-2. Visible UI change → mockup tab (§5) → gate 1.
+2. Visible UI change → mockup (§5) → gate 1.
 3. Implement; reuse existing components, functions and patterns; follow project conventions.
 4. Run the relevant tests, lint and typecheck (no shell → §1 fallback). Visible UI change → UX check (§6).
 5. Commit, push, open PR.
@@ -35,7 +35,7 @@ Standard order for every tier: mockup → gate 1 (visible UI change) → impleme
 
 ### M
 1. Execution Plan (§9).
-2. Requirement unclear → ask, one question at a time. Visible UI change → mockup tab (§5) → gate 1 before implementation.
+2. Requirement unclear → ask, one question at a time. Visible UI change → mockup (§5) → gate 1 before implementation.
 3. Plan inline in ≤ 10 lines (files, steps, tests; for a new feature or risky change also the switch, the way back and the restore point, §8). No plan file.
 4. Implement. Add or update tests for the changed behaviour; write the failing test first when a test harness exists.
 5. Self-validation: relevant unit/integration tests, build, lint, typecheck; UI → §6 technical checks and UX check.
@@ -53,13 +53,13 @@ As M, plus:
 - Preview and human validation for every user-facing change.
 
 ## 4. Scope & implementation
-- Build only the approved scope and the approved mockup tab. Out-of-scope bugs or debt → one line under Known issues; do not fix.
+- Build only the approved scope and the approved mockup. Out-of-scope bugs or debt → one line under Known issues; do not fix.
 - No new dependency, architecture change or unrelated refactor without permission.
 - Keep backward compatibility; protect against regression; follow the project's coding standards.
 
 ## 5. Mockups & artifacts
 
-- Visible UI change → read docs/WORKFLOW-UI.md first: mockup tabs, preview mode, design loop, design critique, UX check. No visible UI change → skip it.
+- Visible UI change → read docs/WORKFLOW-UI.md first: mockups and the one page they stand on, preview mode, design loop, design critique, UX check. No visible UI change → skip it.
 
 ## 6. Testing & validation
 - Choose by scope and risk: unit, integration, e2e, build, lint, typecheck. Not every suite every time.
@@ -144,7 +144,7 @@ As M, plus:
     - **ถ้าไม่โอเค:** บอกว่าอยากแก้ตรงไหน
     - **ยังไม่ตอบ:** <ไม่รีบ / งานหยุดรอ / รีบ, and what happens until then>
 
-    Nothing to try → no line ลองก่อน. A choice between ways → in place of the first four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that changes the real site, its data or its settings never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, under it one example of an answer. The line ยังไม่ตอบ is always there.
+    Nothing to try → no line ลองก่อน. A choice between ways → in place of the three lines in the middle the ways, numbered, the recommended one first with its reason; the user types the number. A way that changes the real site, its data or its settings never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, under it one example of an answer. The line ยังไม่ตอบ is always there.
   - Several matters wait at once → each is asked as if it stood alone, with its own message (the link to try, the risk, what was not tried) and its own card, the one that holds work up first. Never a list with the questions inside its sentences, never a question hidden in a report; what needs no answer is not among them. The user asks what waits for them ("มีอะไรรอฉันบ้าง") → only the open matters, each with its message and card again; none → "ไม่มีอะไรรอคุณครับ". The chat keeps only one card open → say how many wait, and send the next one after the answer. No buttons → one block for all of them; a line with nothing to say falls away, ยังไม่ตอบ never; the last line is an answer to copy:
 
     👉 **รอคุณ: <how many> เรื่อง**
@@ -179,8 +179,8 @@ As M, plus:
   - A mockup → this form instead:
 
     ```
-    🖼️ **ภาพตัวอย่าง: <what is new, in one sentence>** (ข้อมูลสมมติ ยังไม่ใช่เว็บจริง)
-    - **ลองก่อน:** <mockup address> แท็บ <number and name> ทำตามภาพบนสุดของหน้า <N> จอ
+    🖼️ **ภาพตัวอย่าง mock <its number>: <what is new, in one sentence>** (ข้อมูลสมมติ ยังไม่ใช่เว็บจริง)
+    - **ลองก่อน:** <the address of this mockup: the artifact's, with #m<its number>> ทำตามภาพ <N> จอ แล้วลองกดเอง
     - **ยังไม่ตอบ:** งานหยุดรอ ยังไม่เริ่มทำของจริง
     ```
 
@@ -195,9 +195,10 @@ As M, plus:
 ## 10. Repo setup files (installed with the policy)
 - `.claude/agents/reviewer.md` — read-only reviewer (tools Read, Grep, Glob; no Bash, no Edit, no Write). It has no `model` field, so it inherits the app's default for subagents. After the first review in a repo, check the model it reports: if it is the Coordinator's model rather than the Threads model, add `model: opus` to its frontmatter (S change). install.py keeps that line on every update and replaces the rest of the file.
 - `.claude/settings.json` — pre-allowed safe commands (tests, typecheck, lint, build, git read, branch create, commit, push, revert, PR create/list/view/checks, workflow runs) so work does not stall on permission prompts; merging a PR is left out on purpose, because it goes live; force-push, hard reset, branch deletion and clean stay denied. Prefix matching cannot catch every flag order, so the real guard is GitHub branch protection on main (block force pushes and deletions, require a PR), enabled once per repo by the user. Adding a command to `allow` is an S change; its PR names the command and why.
+- `design/base.DESIGN.md` (the design baseline) and `design/mock-shell/` (the page around every mockup, WORKFLOW-UI) — the same files in every project, replaced by every update; formatters and linters leave them alone.
 - A permission prompt for a command not on the list → ask the user; never work around it. Pre-allowing a command never bypasses a gate or merge condition (core §6).
 - settings.json exists already → merge, never overwrite: keep the repo's own entries, add missing ones, no duplicates.
 
 ## 11. Policy updates
 - Auto-update (core §0): fetch `https://raw.githubusercontent.com/fk01/working-policy/main/files/CLAUDE.policy-block.md` (or clone the repo) and compare `Policy version`. Newer (compare number by number: 3.10 is newer than 3.9) → run INSTALL.md as its own S PR before the task's own branch, then re-read CLAUDE.md and this file from that branch and follow them at once. The PR waits for "deploy" like every job: name it on the card that asks for the task's own (no buttons: in the line พิมพ์แล้ว), so one answer covers both. An install PR is open already → use that one, never open a second (INSTALL.md). Same or older → continue silently. Fetch fails → "policy update check skipped: <reason>" in the report; never block the task on it. Never downgrade.
-- A new version replaces only the block between `<!-- BEGIN WORKING POLICY -->` and `<!-- END WORKING POLICY -->` in CLAUDE.md and replaces docs/WORKFLOW*.md and docs/review.md whole. Project facts and Project notes are kept; old policy text is never kept; a repeated install must not duplicate anything. The PR description lists every rule changed.
+- A new version replaces only the block between `<!-- BEGIN WORKING POLICY -->` and `<!-- END WORKING POLICY -->` in CLAUDE.md and replaces docs/WORKFLOW*.md, docs/review.md and the two of `design/` whole. Project facts and Project notes are kept; old policy text is never kept; a repeated install must not duplicate anything. The PR description lists every rule changed.

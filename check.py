@@ -5,7 +5,7 @@
 
 files/ is the Working Policy of fk01's own apps. web/policy.md is the file readers of the page take home,
 web/review.md the one beside it for the word `review`, web/changes.md what each version brought, shown on the
-page. Exit 1 = something was forgotten, and what. It looks at six things:
+page. Exit 1 = something was forgotten, and what. It looks at seven things:
 
 1. Numbers: every file of files/ says the same version, the web file the same first two numbers, and the list
    of versions starts with the web file's number and day and leaves none out.
@@ -19,8 +19,15 @@ page. Exit 1 = something was forgotten, and what. It looks at six things:
 5. `review`: fk01's text is the same in web/review.md and in files/docs/review.md, written against this
    version, and both policies send the agent to it.
 6. Nothing in web/ that would break the page it is put into.
+7. The page around every mockup: both policies name its parts in the same order, the page itself has them, the
+   examples in its README can be read, and install.py brings every file of files/ into the apps. A page that
+   went out does not change without a new number: seen where this copy has `origin/main`, as last fetched;
+   elsewhere only that the page changed. How it behaves is tried by tests/mock-shell.cjs, in a browser.
 """
+import hashlib
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -57,6 +64,16 @@ REVIEW_TITLE = "รีวิวโปรเจกต์จากการใช�
 REVIEW_APPS = "\n## ในแอปที่ใช้ Working Policy"
 # words and forms from before 4.6; only a line that says they are old may name them
 OLD = re.compile(r"approve mockup|approve task|โอเคแล้วพิมพ์|[\"'`“]hold[\"'`”]")
+# the page around every mockup: its parts, by the names that stand on it, in the order in which they stand there
+SHELL = "files/design/mock-shell"
+UI = "files/docs/WORKFLOW-UI.md"
+MOCK_PARTS = ["เมนู", "ทำตามภาพ", "ลองกดเอง", "ตัวเลขที่ควรได้", "เงื่อนไข", "ตอบ"]
+MOCK_STATES = ["รอคุณดู", "โอเคแล้ว", "ขึ้นเว็บจริงแล้ว"]
+# the number in the head of the page, and what the page and back.js are at that number. A chat with an older number
+# never puts its page over a newer one, so a page that went out ("deploy") and changes gets the next number here and there
+MOCK_META = r'<meta name="mock-shell" content="(\d+)">'
+MOCK_NUMBER = ("1", "e1d5e3836581118b")
+MOCK_PAGE = {UI: ("\n## Mock page\n", "\n- It tells the user"), WEB: ("\n## หน้า mock\n", "\n**วิธีทำโครง**")}
 # what ends or hides the rest of the page a text is put into
 BREAKS = re.compile(r"</script|<!--", re.I)
 
@@ -186,6 +203,40 @@ def review(now: str) -> list[str]:
     return left
 
 
+def went_out(rel: str) -> str | None:
+    """The file on `main` of GitHub, as this copy last fetched it; None without that branch, or when it is not there yet."""
+    said = subprocess.run(["git", "-C", str(ROOT), "show", f"origin/main:{rel}"], capture_output=True, text=True, encoding="utf-8")
+    return said.stdout if said.returncode == 0 else None
+
+
+def mock_page() -> list[str]:
+    """What is wrong with the page around every mockup, and which file of files/ the apps would not get."""
+    left = []
+    for rel, (start, end) in MOCK_PAGE.items():
+        part = read(rel).partition(start)[2].partition(end)[0]
+        for what, names in (("parts", MOCK_PARTS), ("states", MOCK_STATES)):
+            found = re.findall(r"\*\*(.+?)\*\*" if what == "parts" else "|".join(names), part)
+            told = list(dict.fromkeys(name for name in found if name in names))  # each where it is told first
+            if told != names:
+                left.append(f"{rel} tells the {what} of the mock page as {told}, they are {names}")
+    names = [f"{SHELL}/index.html", f"{SHELL}/back.js"]
+    page, before = [read(name) for name in names], [went_out(name) for name in names]
+    left += [f"{SHELL}/index.html has no {name}" for name in MOCK_PARTS + MOCK_STATES if f"'{name}'" not in page[0]]
+    number, now = re.findall(MOCK_META, page[0]), hashlib.sha256("".join(page).encode()).hexdigest()[:16]
+    if before[0] and before != page and re.findall(MOCK_META, before[0]) == number:
+        left.append(f"{SHELL}: the page on main has the number {''.join(number)} too, and is another one: give this one the next number")
+    elif (number, now) != ([MOCK_NUMBER[0]], MOCK_NUMBER[1]):
+        left.append(f"{SHELL}: index.html or back.js changed. The last one went out → the next number in the page; then MOCK_NUMBER = ({''.join(number)!r}, {now!r}) here")
+    for example in re.findall(r"^```json\n(.+?)^```", read(f"{SHELL}/README.md"), flags=re.M | re.S):
+        try:
+            json.loads(example)
+        except json.JSONDecodeError as e:
+            left.append(f"{SHELL}/README.md: an example that cannot be read ({e}): {example.strip()[:60]!r}")
+    installer = read("install.py")
+    files = sorted(p.relative_to(ROOT / "files").as_posix() for p in (ROOT / "files").rglob("*") if p.is_file())
+    return left + [f"install.py does not bring files/{rel} into the apps" for rel in files if f'"{rel}"' not in installer]
+
+
 def main() -> int:
     apps = version(BLOCK, rf"^Policy version: {NUMBER} \(")
     web = version(WEB, rf"^เวอร์ชัน {NUMBER} · ")
@@ -201,7 +252,7 @@ def main() -> int:
         left += form(rel) + several(rel) + until(rel) + messages(rel)
     for rel in (BLOCK, FLOW, "files/docs/WORKFLOW-UI.md", "files/docs/WORKFLOW-RELEASE.md", REVIEW, WEB, REVIEW_WEB):
         left += words(rel) if (ROOT / rel).exists() else []
-    left += live() + review(web)
+    left += live() + review(web) + mock_page()
     left += [f"{rel} contains {bad}, which breaks the page it is put into" for rel in (WEB, REVIEW_WEB, NOTES) if (ROOT / rel).exists() for bad in BREAKS.findall(read(rel))]
 
     print(f"Working Policy {apps} · web file {web} · {'NOT DONE' if left else 'ok'}")
