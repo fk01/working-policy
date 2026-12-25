@@ -11,7 +11,8 @@ page. Exit 1 = something was forgotten, and what. It looks at six things:
    of versions starts with the web file's number and day and leaves none out.
 2. Asking: without buttons both policies ask with the same five lines, and only `approve` or `deploy` is asked
    for. A word from before 4.6 stands only on a line that calls it old (คำเดิม). Several matters at once have a
-   form of their own, and every question says what happens until it is answered.
+   form of their own, in which each says as much as when it is asked alone, and every question says what
+   happens until it is answered.
 3. The card that asks to go live: the same buttons with the same line under each, in both policies.
 4. Messages: the one that sends something to try has the same lines in both policies, and no message is longer
    than five lines.
@@ -101,12 +102,13 @@ def form(rel: str) -> list[str]:
 
 def several(rel: str) -> list[str]:
     """What is wrong with how this policy asks when several matters wait at once and a chat has no buttons."""
-    found = re.search(r"^ *👉 \*\*รอคุณ: <[^>]+> เรื่อง\*\*\n((?: *\d\. .+\n)+)\s*(.*)$", read(rel), flags=re.M)
+    found = re.search(r"^ *👉 \*\*รอคุณ: <[^>]+> เรื่อง\*\*\n((?: *(?:\d\.|-) .+\n)+)\s*(.*)$", read(rel), flags=re.M)
     if not found:
         return [f"{rel} has no form for several matters at once"]
-    left, rows = [], found.group(1).strip().splitlines()
-    if len(rows) < 2 or not all("ยังไม่ตอบ:" in row for row in rows):
-        left.append(f"{rel}: several matters at once, each has to say what happens until it is answered: {rows}")
+    left, items = [], re.split(r"^ *\d\. ", found.group(1), flags=re.M)[1:]
+    rows = [re.findall(r"- \*\*(.+?):\*\*", item) for item in items]
+    if len(rows) < 2 or rows[0] != TRY or any(row[-1:] != TRY[-1:] for row in rows):
+        left.append(f"{rel}: several matters at once, each has to say as much as when it is asked alone, {TRY}: {rows}")
     if not re.match(r"ตอบทีเดียวได้ เช่น `1 \S+ 2 \S+`", found.group(2)):
         left.append(f"{rel}: several matters at once have to end with one answer to copy, they end with {found.group(2)!r}")
     return left

@@ -86,7 +86,7 @@ As M, plus:
 ## 8. PR, merge & deployment
 - Order: commit & push → open PR → the platform builds the preview (e.g. Cloudflare Workers, Railway) → open the preview URL and confirm it responds → gate 2 if a visible UI changed → "deploy" → merge when every core §6 condition holds → confirm the production deploy succeeded (platform build status or the production URL responds) → Completion Report.
 - Going live waits for "deploy" (core §6 gate 3) — every job. Ask once, with the message in §9, when only the user's part is left.
-  - One "deploy" covers what the question named, nothing added later: pressed, the jobs on that card; typed, the jobs in the card or message it answers. "deploy #12" only that one. "deploy แต่ปิดไว้", or "deploy" with "not open yet" → live with the switch off, until the user says to open it.
+  - One "deploy" covers what the question named, nothing added later: pressed, the jobs on that card; typed, the jobs in the one question it answers (several questions open → §9). "deploy #12" only that one. "deploy แต่ปิดไว้", or "deploy" with "not open yet" → live with the switch off, until the user says to open it.
   - A PR that waits can fall behind: main moved, or the code changed after the checks → bring the branch up to main and run the tests and the automatic check again before the merge. What the user tried now behaves differently → ask them again.
   - Risk level — named with its reason every time "deploy" is asked. It only says whether the user may let such jobs go live by themselves; how much is checked follows the tier. Two levels fit, or unsure → the higher.
     - Low: the app works exactly as before (a typo, a guide, a test, a policy update).
@@ -104,7 +104,7 @@ As M, plus:
 - Production changed by hand (a deploy command, a migration, a setting or secret) → only after the user's "deploy". Corporate or proxy-restricted environments: report the limitation; do not work around it.
 
 ## 9. Messages and hand-off
-- Every message is short: the user reads it on a phone, between other things. What came of it stands first, then only what the next press needs: one screen, at most five lines of one sentence each, and under them the question. How it was done, test output, what the review found, Model / Effort and what changed where go into the PR, not into the chat. What the user has to know is never in the PR alone: a risk, something that failed or was not tried, a fault found outside this job → one line in the message too.
+- Every message is short: the user reads it on a phone, between other things. What came of it stands first, then only what the next press needs: one screen, at most five lines of one sentence each, and under them the question. Two may be longer: several jobs in one release (a line for each), and the report of a `review`, which has a form of its own (docs/review.md). How it was done, test output, what the review found, Model / Effort and what changed where go into the PR, not into the chat. What the user has to know is never in the PR alone: a risk, something that failed or was not tried, a fault found outside this job → one line in the message too.
 - Execution Plan (core §4) — the first message of every job that changes something. One form, the same in every project and every tier:
 
   ```
@@ -145,18 +145,24 @@ As M, plus:
     - **ยังไม่ตอบ:** <ไม่รีบ / งานหยุดรอ / รีบ, and what happens until then>
 
     Nothing to try → no line ลองก่อน. A choice between ways → in place of the first four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that changes the real site, its data or its settings never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, under it one example of an answer. The line ยังไม่ตอบ is always there.
-  - Several matters wait at once → each has a card of its own, the one that holds work up first. Never a list with the questions inside its sentences, never a question hidden in a report; what needs no answer is not among them. The user asks what waits for them ("มีอะไรรอฉันบ้าง") → only the open matters, each with its card again; none → "ไม่มีอะไรรอคุณครับ". No buttons → one block for all of them, and its last line is an answer to copy:
+  - Several matters wait at once → each is asked as if it stood alone, with its own message (the link to try, the risk, what was not tried) and its own card, the one that holds work up first. Never a list with the questions inside its sentences, never a question hidden in a report; what needs no answer is not among them. The user asks what waits for them ("มีอะไรรอฉันบ้าง") → only the open matters, each with its message and card again; none → "ไม่มีอะไรรอคุณครับ". The chat keeps only one card open → say how many wait, and send the next one after the answer. No buttons → one block for all of them; a line with nothing to say falls away, ยังไม่ตอบ never; the last line is an answer to copy:
 
     👉 **รอคุณ: <how many> เรื่อง**
-    1. **<the question, with the number of the job>** `<approve / deploy>` <what happens then> หรือบอกว่าอยากแก้ตรงไหน · ยังไม่ตอบ: <ไม่รีบ / งานหยุดรอ / รีบ …>
-    2. **<a question with ways>** `ก` <the recommended way, and why> · `ข` <the other way> · ยังไม่ตอบ: <ไม่รีบ / งานหยุดรอ / รีบ …>
+    1. **<the question, with the number of the job>**
+       - **ลองก่อน:** <the link, and how many screens there are to follow>
+       - **ควรรู้:** เสี่ยง<ต่ำ / กลาง / สูง> เพราะ<why> ยังไม่ได้ลอง<what>
+       - `<approve / deploy>` <what is approved, and what happens then> หรือบอกว่าอยากแก้ตรงไหน
+       - **ยังไม่ตอบ:** <ไม่รีบ / งานหยุดรอ / รีบ, and what happens until then>
+    2. **<a question with ways>**
+       - `ก` <the recommended way, and why> · `ข` <the other way>
+       - **ยังไม่ตอบ:** <ไม่รีบ / งานหยุดรอ / รีบ, and what happens until then>
 
     ตอบทีเดียวได้ เช่น `1 deploy 2 ก`
 
     A way that changes the real site, its data or its settings never gets a letter, it takes the word `deploy`.
   - Two words, never another. `approve` = fine, go on with the next step; it never reaches production. `deploy` = do it on the real site: put the job live, or change its data or settings as asked.
   - A pressed button counts as the typed word, for the question on that card and the jobs named on it alone, nothing added later. `approve` for a mockup is not `approve` for the work that was tried. A card shown as an example, one whose job changed since, or one that closed without an answer (a time limit, a new message) approves nothing → ask again.
-  - One card, one question. Several jobs ready to go live are one question → one card that names them all (§8); typed, the word carries the number of the job: `deploy #12`.
+  - One card, one question. Several jobs ready to go live are one question → one card that names them all (§8). Typed, the word carries the number of the job, `deploy #12`; a number in front is the place in the list, `1 deploy`. A word alone counts when only one open question takes it. More than one takes it, or it can be read two ways (`deploy 1`) → ask which one, and do nothing until then.
   - Still typed by habit, never asked for (คำเดิม): "approve mockup" = `approve` · "approve" after trying = fine, but nothing goes live yet · "hold" = `ยังไม่ขึ้น`.
   - Nothing waits for the user → the message ends "ยังไม่ต้องทำอะไรครับ".
 - "Try it" message — every time the user is asked to open a mockup, a preview, a test site or the real site. Same shape in every project, sent as a message the user sees verbatim, and then the question in the form above:
@@ -180,7 +186,7 @@ As M, plus:
 
   - The question asks for "deploy" whenever the job is ready to go live, so one press is enough; for "approve" after a mockup, and when more work follows (preview mode), then without the risk level.
   - The typed block follows → ลองก่อน and ยังไม่ตอบ stand in the block alone, never twice.
-  - Nothing for the user to try → the same message to ask for "deploy": first line "🚀 **พร้อมขึ้นเว็บจริง: <what changes, in one sentence>**", no line ลองก่อน. Several jobs → a line for each in place of ควรรู้: "- **#12 <what>:** เสี่ยงสูง เพราะ…".
+  - Nothing for the user to try → the same message to ask for "deploy": first line "🚀 **พร้อมขึ้นเว็บจริง: <what changes, in one sentence>**", no line ลองก่อน. Several jobs → a line for each above ควรรู้, "- **#12 <what>:** เสี่ยงสูง เพราะ…", and ควรรู้ then says only what was not tried.
   - The real site → first line "🟢 **เว็บจริง: <what is live>**", then "- **ดูที่:** <address>" and what not to tap there, because it is real; ควรรู้ only when something was not tried. Nothing is asked → it ends "ยังไม่ต้องทำอะไรครับ".
   - The page reaches real data (§8 "look only") → "(ของจริง ดูอย่างเดียว)" in the first line.
   - Words a first-time user understands. No branch, preview, Worker, D1, PR or tier in it; those go in the Completion Report. A password goes in only when it opens made-up data.
