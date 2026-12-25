@@ -86,7 +86,7 @@ As M, plus:
 ## 8. PR, merge & deployment
 - Order: commit & push → open PR → the platform builds the preview (e.g. Cloudflare Workers, Railway) → open the preview URL and confirm it responds → gate 2 if a visible UI changed → "deploy" → merge when every core §6 condition holds → confirm the production deploy succeeded (platform build status or the production URL responds) → Completion Report.
 - Going live waits for "deploy" (core §6 gate 3) — every job. Ask once, with the message in §9, when only the user's part is left.
-  - One "deploy" covers the jobs named on the card or in the message it answers, nothing added later; "deploy #12" only that one. "deploy แต่ปิดไว้", or "deploy" with "not open yet" → live with the switch off, until the user says to open it.
+  - One "deploy" covers what the question named, nothing added later: pressed, the jobs on that card; typed, the jobs in the card or message it answers. "deploy #12" only that one. "deploy แต่ปิดไว้", or "deploy" with "not open yet" → live with the switch off, until the user says to open it.
   - A PR that waits can fall behind: main moved, or the code changed after the checks → bring the branch up to main and run the tests and the automatic check again before the merge. What the user tried now behaves differently → ask them again.
   - Risk level — named with its reason every time "deploy" is asked. It only says whether the user may let such jobs go live by themselves; how much is checked follows the tier. Two levels fit, or unsure → the higher.
     - Low: the app works exactly as before (a typo, a guide, a test, a policy update).
@@ -126,8 +126,9 @@ As M, plus:
   - Buttons first, every time. The chat can show a choice card (a question with buttons: the decision card of a project, AskUserQuestion in Claude Code) → a message says what is ready and holds the link to try, and the card comes right after it: one question that names the job, 2 to 4 buttons, and under each button one line on what happens when it is pressed.
     - Go live, "ขึ้น<what>บนเว็บจริงไหม": `deploy` ขึ้นเว็บจริงทันที · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน · `ยังไม่ขึ้น` พักไว้ จนกว่าจะบอกให้ทำต่อ. The job has a switch → a fourth may stand after `deploy`: `deploy แต่ปิดไว้` ขึ้นเว็บจริง แต่ลูกค้ายังไม่เห็น.
     - A mockup, or a preview that more work follows, "<what>แบบนี้โอเคไหม": `approve` อนุมัติ<ภาพนี้ / งาน #12> เริ่มทำของจริง ลองได้ที่เว็บทดสอบ ยังไม่ขึ้นเว็บจริง · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน. The word is the same at every step, so the line under it always starts with what is approved.
-    - The end of a `review` (docs/review.md), "เริ่ม Brief ข้อไหนก่อน": one button for each proposal, the first one recommended · `พักไว้`.
-    - Any other choice: one button for each way, the recommended one first, with its reason.
+    - Anything else that changes the real site, its data or its settings (a script, a migration, a secret, a switch that is still off): the question names it ("เปิดให้ลูกค้าใช้เลยไหม", "แก้ข้อมูลจริงเลยไหม"), and the button that does it is `deploy`, with what happens under it · `ยังไม่เปิด` or `ยังไม่ทำ`.
+    - The end of a `review` (docs/review.md), "เลือกข้อไหนต่อ?": `ข้อ 1` and so on, one button for each proposal · `พักไว้`.
+    - Any other choice: one button for each way, the recommended one first, with its reason. A way that changes the real site, its data or its settings has the word `deploy` on its button, whatever the question is.
   - This chat has no buttons → the message ends with this block, always these lines in this order, and nothing after it:
 
     👉 **รอคุณ: <what waits, in a few words>**
@@ -136,9 +137,9 @@ As M, plus:
     - **พิมพ์แล้ว:** <what is approved, and what happens then>
     - **ถ้าไม่โอเค:** บอกว่าอยากแก้ตรงไหน
 
-    Nothing to try → no line ลองก่อน. A choice between ways → in place of the four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that goes live never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, with one example of an answer under it.
+    Nothing to try → no line ลองก่อน. A choice between ways → in place of the four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that changes the real site, its data or its settings never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, with one example of an answer under it.
   - Two words, never another. `approve` = fine, go on with the next step; it never reaches production. `deploy` = do it on the real site: put the job live, or change its data or settings as asked.
-  - A pressed button counts as the typed word, for the jobs named on that card alone, nothing added later. A card shown as an example, one whose job changed since, or one that closed without an answer (a time limit, a new message) approves nothing → ask again.
+  - A pressed button counts as the typed word, for the question on that card and the jobs named on it alone, nothing added later. `approve` for a mockup is not `approve` for the work that was tried. A card shown as an example, one whose job changed since, or one that closed without an answer (a time limit, a new message) approves nothing → ask again.
   - One question at a time. Several jobs ready to go live → one card that names them all (§8); typed, the word carries the number of the job: `deploy #12`.
   - Still typed by habit, never asked for (คำเดิม): "approve mockup" = `approve` · "approve" after trying = fine, but nothing goes live yet · "hold" = `ยังไม่ขึ้น`.
   - Nothing waits for the user → the message ends "ยังไม่ต้องทำอะไรครับ".
@@ -181,5 +182,5 @@ As M, plus:
 - settings.json exists already → merge, never overwrite: keep the repo's own entries, add missing ones, no duplicates.
 
 ## 11. Policy updates
-- Auto-update (core §0): fetch `https://raw.githubusercontent.com/fk01/working-policy/main/files/CLAUDE.policy-block.md` (or clone the repo) and compare `Policy version`. Newer (compare number by number: 3.10 is newer than 3.9) → run INSTALL.md as its own S PR before the task's own branch, then re-read CLAUDE.md and this file from that branch and follow them at once. The PR waits for "deploy" like every job: name it in the message that asks for the task's own, so one word covers both. An install PR is open already → use that one, never open a second (INSTALL.md). Same or older → continue silently. Fetch fails → "policy update check skipped: <reason>" in the report; never block the task on it. Never downgrade.
+- Auto-update (core §0): fetch `https://raw.githubusercontent.com/fk01/working-policy/main/files/CLAUDE.policy-block.md` (or clone the repo) and compare `Policy version`. Newer (compare number by number: 3.10 is newer than 3.9) → run INSTALL.md as its own S PR before the task's own branch, then re-read CLAUDE.md and this file from that branch and follow them at once. The PR waits for "deploy" like every job: name it on the card that asks for the task's own (no buttons: in the line พิมพ์แล้ว), so one answer covers both. An install PR is open already → use that one, never open a second (INSTALL.md). Same or older → continue silently. Fetch fails → "policy update check skipped: <reason>" in the report; never block the task on it. Never downgrade.
 - A new version replaces only the block between `<!-- BEGIN WORKING POLICY -->` and `<!-- END WORKING POLICY -->` in CLAUDE.md and replaces docs/WORKFLOW*.md and docs/review.md whole. Project facts and Project notes are kept; old policy text is never kept; a repeated install must not duplicate anything. The PR description lists every rule changed.

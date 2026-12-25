@@ -17,11 +17,11 @@
 อัปเดต Working Policy จาก github.com/fk01/working-policy ทำตาม INSTALL.md ในนั้น
 ```
 
-agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้พิมพ์ `deploy` ก่อน merge
+agent จะ clone repo นี้ รัน `install.py` (แทนที่ block ใน CLAUDE.md โดยเก็บ Project facts/notes เดิม, แทน docs/WORKFLOW*.md, docs/review.md, .claude/agents/reviewer.md และ design/base.DESIGN.md, merge .claude/settings.json) เปิด PR แล้วรอให้สั่ง `deploy` ก่อน merge
 
 ## แก้ policy
 
-ในแชทที่ attach repo นี้ พิมพ์ว่าจะเปลี่ยนกฎอะไร agent จะทำตาม `CLAUDE.md` ของ repo นี้: แก้กฎเดียวกันทั้งใน `files/` และ `web/policy.md`, ใส่เลขเวอร์ชันใหม่ให้ตรงกัน, เพิ่มรายการใน `CHANGES.md` (สำหรับ agent) และ `web/changes.md` (ให้คนอ่านบนเว็บ), รัน `check.py`, แก้เนื้อหาหน้าเว็บให้ตรงกัน แล้วรอให้พิมพ์ `deploy` ครั้งเดียว กฎกับหน้าเว็บขึ้นพร้อมกัน จากนั้น
+ในแชทที่ attach repo นี้ พิมพ์ว่าจะเปลี่ยนกฎอะไร agent จะทำตาม `CLAUDE.md` ของ repo นี้: แก้กฎเดียวกันทั้งใน `files/` และ `web/policy.md`, ใส่เลขเวอร์ชันใหม่ให้ตรงกัน, เพิ่มรายการใน `CHANGES.md` (สำหรับ agent) และ `web/changes.md` (ให้คนอ่านบนเว็บ), รัน `check.py`, แก้เนื้อหาหน้าเว็บให้ตรงกัน แล้วรอให้สั่ง `deploy` ครั้งเดียว กฎกับหน้าเว็บขึ้นพร้อมกัน จากนั้น
 
 - **แอป**: งาน dev ครั้งถัดไปของแต่ละ repo จะทำตามกฎใหม่เลย และเปิด PR อัปเดตไว้รอ `deploy` พร้อมงานนั้น หรือพิมพ์บรรทัดติดตั้งเพื่ออัปเดตทันที
 - **เว็บ**: ปุ่มโหลดได้ไฟล์ใหม่เอง ส่วนข้อความและภาพบนหน้าเว็บที่อธิบายกฎข้อนั้น แก้ในงานเดียวกันเสมอ ใน repo `fk01/ai-worth-it`
@@ -29,13 +29,14 @@ agent จะ clone repo นี้ รัน `install.py` (แทนที่ blo
 ## โครงสร้าง
 
 - `web/policy.md` — ไฟล์ที่แจกบนเว็บ ภาษาไทย เขียนให้ agent ของคนอื่นอ่าน
+- `web/review.md` — วิธีรีวิวโปรเจกต์ เมื่อพิมพ์ `review` หรือ `review #12` เป็นคำของ fk01 มีเลขเวอร์ชันของตัวเอง
 - `web/changes.md` — แต่ละเวอร์ชันอัปเดตอะไร หน้าเว็บเอาไปแสดงเมื่อกดเลขเวอร์ชันมุมขวาบน
-- `check.py` — ตรวจว่าเลขเวอร์ชันตรงกันทุกไฟล์ และทั้ง 2 ชุดถามเจ้าของงานด้วยหน้าตาเดียวกัน GitHub รันให้ทุกครั้งที่ push
+- `check.py` — ตรวจว่าเลขเวอร์ชันตรงกันทุกไฟล์ ทั้ง 2 ชุดถามเจ้าของงานด้วยหน้าตาและคำเดียวกัน และรีวิวด้วยข้อความเดียวกัน GitHub รันให้ทุกครั้งที่ push
 - `files/CLAUDE.policy-block.md` — block ที่จะอยู่ระหว่าง marker ใน CLAUDE.md ของแต่ละ repo
 - `files/docs/WORKFLOW.md` — workflow หลัก agent อ่านทุกงาน dev
 - `files/docs/WORKFLOW-UI.md` — mockup และการตรวจ UI อ่านเฉพาะงานที่หน้าจอเปลี่ยน
 - `files/docs/WORKFLOW-RELEASE.md` — 2 เว็บ (เว็บจริงกับเว็บทดสอบ), โควตาแบบฟรี, admin page และการปล่อยงานให้ปลอดภัย อ่านเฉพาะงานที่แก้แอปที่ใช้งานอยู่
-- `files/docs/review.md` — วิธีรีวิวโปรเจกต์ เมื่อพิมพ์ `review` หรือ `review #12` อ่านเฉพาะตอนนั้น ส่วนแรกเหมือนกับหัวข้อสุดท้ายของ `web/policy.md` ทุกคำ
+- `files/docs/review.md` — วิธีรีวิวโปรเจกต์ เมื่อพิมพ์ `review` หรือ `review #12` อ่านเฉพาะตอนนั้น ส่วนแรกเหมือนกับ `web/review.md` ทุกคำ ส่วนท้ายบอกว่าในแอปแต่ละอย่างอยู่ที่ไหน
 - `files/design/base.DESIGN.md` — design ตั้งต้นของทุกโปรเจค
 - `files/.claude/agents/reviewer.md` — reviewer agent แบบ read-only
 - `files/.claude/settings.json` — คำสั่งที่อนุญาตล่วงหน้า / ห้าม
