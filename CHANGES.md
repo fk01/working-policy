@@ -1,5 +1,9 @@
 # Working Policy — changes by version
 
+## 4.5 (2026-12-25)
+- core §4, WORKFLOW §3, §9 (changed): the Execution Plan has one form in every project, the one the user picked: the title, then in Thai a line each for งาน, Tier, Model / Effort, เป้าหมาย and เหตุผล, and a last line that says what the user has to do now (mostly: nothing yet) and that nothing is merged before "deploy". Every job that changes something starts with it, S too (not a question that only needs an answer, nor bringing a broken production back); the form on one line is gone
+- WORKFLOW §1, §9 (changed): the result of the capability check stands in the plan only when something is missing
+
 ## 4.4 (2026-12-25)
 - core §5, WORKFLOW-RELEASE "Platform limits" (new): when a free quota runs low, the user is told before it is full (which limit, how much is used, what stops and until when, what the paid plan costs), and the work goes on. A quota never holds a job back, switches a site off or cuts it down. Subscribing and paying are the user's own act
 - WORKFLOW-RELEASE (new): the platform sends that notice, because the free plan stops by itself when it is full and nobody looks between two jobs: one alert per account at 80% of the daily limit, tried once before it counts, with the query for Cloudflare

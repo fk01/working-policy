@@ -27,7 +27,7 @@ fk01 says it once, in any chat, and both files get it in the same commit.
 
 ## Different on purpose: do not level out
 - Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, how a reader keeps the file up ("หลังจากวันแรก", the words for Project instructions, the table "กฎที่เปลี่ยนเอง"; the apps have INSTALL.md and auto-update for that), the list of 9 things every app has (rules in both files: the two sites, the admin page, and what a guide looks like and how it is made; only the web file asks every app for a user guide), its messages and glossary, and one way of checking for every job.
-- Only in `files/`: tiers S/M/L, models, Execution Plan, skills and tools by name, capability check, the strict away mode, install and auto-update.
+- Only in `files/`: tiers S/M/L and models (so the Execution Plan, which both files ask for in one form, has the lines Tier and Model / Effort in the apps, and ความเสี่ยง in their place in the web file), skills and tools by name, capability check, the strict away mode, install and auto-update.
 
 ## Limits
 - `files/CLAUDE.policy-block.md` stays wrapped in the BEGIN/END markers and under ~65 lines; detail goes to `files/docs/WORKFLOW.md`, or to `WORKFLOW-UI.md` / `WORKFLOW-RELEASE.md` when only some tasks need it.
