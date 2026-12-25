@@ -33,7 +33,7 @@ agent จะ clone repo นี้ รัน `install.py` (แทนที่ blo
 - `files/CLAUDE.policy-block.md` — block ที่จะอยู่ระหว่าง marker ใน CLAUDE.md ของแต่ละ repo
 - `files/docs/WORKFLOW.md` — workflow หลัก agent อ่านทุกงาน dev
 - `files/docs/WORKFLOW-UI.md` — mockup และการตรวจ UI อ่านเฉพาะงานที่หน้าจอเปลี่ยน
-- `files/docs/WORKFLOW-RELEASE.md` — 2 เว็บ (เว็บจริงกับเว็บทดสอบ), admin page และการปล่อยงานให้ปลอดภัย อ่านเฉพาะงานที่แก้แอปที่ใช้งานอยู่
+- `files/docs/WORKFLOW-RELEASE.md` — 2 เว็บ (เว็บจริงกับเว็บทดสอบ), โควตาแบบฟรี, admin page และการปล่อยงานให้ปลอดภัย อ่านเฉพาะงานที่แก้แอปที่ใช้งานอยู่
 - `files/design/base.DESIGN.md` — design ตั้งต้นของทุกโปรเจค
 - `files/.claude/agents/reviewer.md` — reviewer agent แบบ read-only
 - `files/.claude/settings.json` — คำสั่งที่อนุญาตล่วงหน้า / ห้าม

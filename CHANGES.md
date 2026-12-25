@@ -1,5 +1,10 @@
 # Working Policy — changes by version
 
+## 4.4 (2026-12-25)
+- core §5, WORKFLOW-RELEASE "Platform limits" (new): when a free quota runs low, the user is told before it is full (which limit, how much is used, what stops and until when, what the paid plan costs), and the work goes on. A quota never holds a job back, switches a site off or cuts it down. Subscribing and paying are the user's own act
+- WORKFLOW-RELEASE (new): the platform sends that notice, because the free plan stops by itself when it is full and nobody looks between two jobs: one alert per account at 80% of the daily limit, tried once before it counts, with the query for Cloudflare
+- WORKFLOW-RELEASE (changed): serving static files without the Worker is a wish, no longer a must (4.3 made it one to save the quota); a scheduled job or a test site that does not fit the free plan is told to the user with the price
+
 ## 4.3 (2026-12-25)
 - core §5, WORKFLOW-RELEASE (new): every app has an admin page, whatever its size, no exception; a project that wants none does not install the policy. There the user sees and corrects the app's data and turns new features on and off without calling an agent, after signing in, which the server checks. New app: part of its first version. Existing app without one: said once and offered as a task of its own, never built unasked, and no other task waits for it
 - WORKFLOW-RELEASE: the switch of a new feature sits in the admin page; a repo that installs the policy for the first time gets an "Admin page" line in Project facts (install.py, INSTALL.md)
