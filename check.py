@@ -5,16 +5,19 @@
 
 files/ is the Working Policy of fk01's own apps. web/policy.md is the file readers of the page take home,
 web/review.md the one beside it for the word `review`, web/changes.md what each version brought, shown on the
-page. Exit 1 = something was forgotten, and what. It looks at five things:
+page. Exit 1 = something was forgotten, and what. It looks at six things:
 
 1. Numbers: every file of files/ says the same version, the web file the same first two numbers, and the list
    of versions starts with the web file's number and day and leaves none out.
-2. Asking: without buttons both policies ask with the same four lines, and only `approve` or `deploy` is asked
-   for. A word from before 4.6 stands only on a line that calls it old (คำเดิม).
+2. Asking: without buttons both policies ask with the same five lines, and only `approve` or `deploy` is asked
+   for. A word from before 4.6 stands only on a line that calls it old (คำเดิม). Several matters at once have a
+   form of their own, and every question says what happens until it is answered.
 3. The card that asks to go live: the same buttons with the same line under each, in both policies.
-4. `review`: fk01's text is the same in web/review.md and in files/docs/review.md, written against this
+4. Messages: the one that sends something to try has the same lines in both policies, and no message is longer
+   than five lines.
+5. `review`: fk01's text is the same in web/review.md and in files/docs/review.md, written against this
    version, and both policies send the agent to it.
-5. Nothing in web/ that would break the page it is put into.
+6. Nothing in web/ that would break the page it is put into.
 """
 import re
 import sys
@@ -37,7 +40,15 @@ APPS = (
     ("CHANGES.md", rf"^## {NUMBER} \("),
 )
 # how a chat without buttons asks: the same lines in both policies, in this order
-ASK = ["ลองก่อน", "ถ้าโอเค พิมพ์", "พิมพ์แล้ว", "ถ้าไม่โอเค"]
+ASK = ["ลองก่อน", "ถ้าโอเค พิมพ์", "พิมพ์แล้ว", "ถ้าไม่โอเค", "ยังไม่ตอบ"]
+# what the last of them starts with: answer any time, the work waits for the answer, something real is lost meanwhile
+UNTIL = ["ไม่รีบ", "งานหยุดรอ", "รีบ"]
+# the lines of the message that sends something to try, in this order; the web file has one more, for a reader's own flow
+TRY = ["ลองก่อน", "ควรรู้", "ยังไม่ตอบ"]
+TRY_WEB = "คิดแทนไว้"
+# where the messages of each policy stand, and how long one may be: a phone screen, with the question under it
+MESSAGES = {FLOW: ('- "Try it" message', "\n## "), WEB: ("\n## ข้อความที่ agent ส่ง", "\n**ชวนเพื่อนลอง**")}
+LINES = 5
 # the only words the user is asked to type
 WORDS = {"approve", "deploy"}
 # how a project is reviewed: the user's own text, the same in both files. In files/ what only the apps need comes after it
@@ -86,6 +97,37 @@ def form(rel: str) -> list[str]:
     found = re.search(r"^ *👉 \*\*รอคุณ: .+\*\*\n((?: *- \*\*.+\n)+)", read(rel), flags=re.M)
     labels = re.findall(r"- \*\*(.+?):\*\*", found.group(1)) if found else []
     return [] if labels == ASK else [f"{rel} asks with the lines {labels}, it has to be {ASK}"]
+
+
+def several(rel: str) -> list[str]:
+    """What is wrong with how this policy asks when several matters wait at once and a chat has no buttons."""
+    found = re.search(r"^ *👉 \*\*รอคุณ: <[^>]+> เรื่อง\*\*\n((?: *\d\. .+\n)+)\s*(.*)$", read(rel), flags=re.M)
+    if not found:
+        return [f"{rel} has no form for several matters at once"]
+    left, rows = [], found.group(1).strip().splitlines()
+    if len(rows) < 2 or not all("ยังไม่ตอบ:" in row for row in rows):
+        left.append(f"{rel}: several matters at once, each has to say what happens until it is answered: {rows}")
+    if not re.match(r"ตอบทีเดียวได้ เช่น `1 \S+ 2 \S+`", found.group(2)):
+        left.append(f"{rel}: several matters at once have to end with one answer to copy, they end with {found.group(2)!r}")
+    return left
+
+
+def until(rel: str) -> list[str]:
+    """What is missing where this policy says how an unanswered question stands."""
+    return [f"{rel} does not say what `{word}` means" for word in UNTIL if f"`{word}`" not in read(rel)]
+
+
+def messages(rel: str) -> list[str]:
+    """What is wrong with the messages of this policy: a missing or strange line in the one to try, or one too long."""
+    start, end = MESSAGES[rel]
+    part = read(rel).partition(start)[2].partition(end)[0]
+    blocks = [[line.strip() for line in block.splitlines() if line.strip()] for block in re.findall(r"^ *```\n(.+?)^ *```", part, flags=re.M | re.S)]
+    blocks = [block for block in blocks if "Execution Plan" not in block[0]]
+    left = [f"{rel}: a message of {len(block)} lines, {LINES} are the most: {block[0][:60]}" for block in blocks if len(block) > LINES]
+    labels = [[re.sub(r" <.+", "", label) for label in re.findall(r"^- \*\*(.+?):\*\*", "\n".join(block), flags=re.M)] for block in blocks]
+    if TRY not in [[label for label in one if rel != WEB or label != TRY_WEB] for one in labels]:
+        left.append(f"{rel}: no message with the lines {TRY}, there are {labels}")
+    return left
 
 
 def words(rel: str) -> list[str]:
@@ -152,7 +194,9 @@ def main() -> int:
     ]
     if web.split(".")[:2] != apps.split(".")[:2]:
         left.append(f"{WEB} says {web}, the Working Policy says {apps}: a rule changed in one of them only")
-    left += notes(web) + form(FLOW) + form(WEB)
+    left += notes(web)
+    for rel in (FLOW, WEB):
+        left += form(rel) + several(rel) + until(rel) + messages(rel)
     for rel in (BLOCK, FLOW, "files/docs/WORKFLOW-UI.md", "files/docs/WORKFLOW-RELEASE.md", REVIEW, WEB, REVIEW_WEB):
         left += words(rel) if (ROOT / rel).exists() else []
     left += live() + review(web)

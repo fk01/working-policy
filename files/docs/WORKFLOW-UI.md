@@ -23,7 +23,7 @@ Part of docs/WORKFLOW.md; "§" numbers point there, "core §" to CLAUDE.md.
   - What is new carries the number of its step on the screen to press too, so nobody has to scroll and search.
   - The guide and the numbers belong to the mockup: they are never implemented, and do not count as a difference when the tab is compared with the real screen.
   - A small change with a single press, or with nothing to press → one picture with the same marks.
-  - The message that sends the tab says how many screens there are and which ones are new (§9, mockup form).
+  - The message that sends the tab says what is new and how many screens there are to follow (§9, mockup form).
   - Preview mode → nothing on the page, because it is the real app; the guide stands where the one for a change to try stands (below).
 - Preview mode (user says "preview" for the task, the change needs real data, real JS or real performance to judge, or the session has no artifact tool): skip the artifact tab; implement on the task branch, deploy the branch preview, and gate 1 = the user's approval of that preview on a real device. Nothing merges before that approval; rejected → revise on the branch or close it without merging. Gate 2 is then the same preview after review fixes.
 - Tabs are numbered in order and appended at the end; a new tab carries a "ใหม่" badge until approved; the tab name says what it shows or changes (e.g. `9 ลงชื่อ v2 · จำนวนรับ/สำรอง`).
