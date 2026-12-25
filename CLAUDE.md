@@ -12,8 +12,8 @@ This repo is the single source of two policies (fk01, 2026-12-24). It is not its
 - Keep this repo public: the apps and the page read it without signing in. So no name of a real app, address, key or customer data in it.
 - Every rule explains itself in full, where it stands. Never "like in app X", never a link to another project as the pattern (fk01, 2026-12-25: "อย่าไปอ้างอิงตาม project อื่นแบบนี้เด็ดขาด"). A pattern found in an app → write down here what it looks like and how it is made.
 
-## A rule changes → both files, in one go
-fk01 says it once, in any chat, and both files get it in the same commit.
+## A rule changes → both files and the page, in one go
+fk01 says it once, in any chat, and both files get it in the same commit. The page (repo fk01/ai-worth-it) follows in the same job, and one "deploy" brings up all of it.
 1. Find the rule in both files and change it in both: the same rule, each in its own words. The web file is in Thai, for somebody who has never seen this repo; keep fk01, our apps and our skills out of its text.
    - Only a plan (⚪ in the web file) → the web file alone. fk01 starts using it in the apps → into `files/`, and its mark changes in the same commit.
    - Nothing to change in one of them (see "Different on purpose") → that one still gets the new number.
@@ -21,9 +21,9 @@ fk01 says it once, in any chat, and both files get it in the same commit.
    - `files/`: `Policy version: X (YYYY-MM-DD)` and the title in `files/CLAUDE.policy-block.md`, the titles of `files/docs/WORKFLOW*.md`, and an entry at the top of `CHANGES.md` listing each rule changed, one line each.
    - `web/policy.md`: its third line, number and Thai date. Not in `CHANGES.md`, which goes into the apps' update PRs; the commit message says what changed.
 3. `python3 -I check.py` exits 0. It fails when the numbers do not belong together; GitHub runs it again after every push. `files/` changed → also check that `install.py` still works: in a scratch git repo run `python3 -I <this repo>/install.py` and confirm it exits 0.
-4. The web file changed → build the page with it and run the page's tests before the push here (how: CLAUDE.md of fk01/ai-worth-it).
-5. Commit directly to main with the version in the message. No PR, no review, no gates in this repo.
-6. The page tells the same rules in its own words and pictures: change every place that tells this one, then publish it at both of its addresses. The button on the site finds the new file by itself within minutes; the copy on claude.ai has it only after it is published again. Not possible from this chat → tell fk01 in one line what is left.
+4. The page tells the same rules in its own words and pictures, and it always changes with them (fk01, 2026-12-25: "อย่าลืมว่าทุกครั้งที่มีการอัพเดทต้องอัพเดท ลงเว็บเสมอๆนะ"): on a branch of fk01/ai-worth-it change every place that tells this rule, build the page with this file and run its tests (how: the CLAUDE.md there). One of them fails until the page has followed. Not possible from this chat → push nothing to main; tell fk01 in one line what is missing.
+5. Nothing goes to main before fk01 says "deploy" (fk01 chose "รอ deploy ทุกครั้ง" on a card, 2026-12-25). A push to main is live at once: the load button of the page serves the web file from it, and the apps update themselves from `files/`. Until then the change waits here on a branch with the same name as the page's, the version in the commit message. The test address of the page's branch is built with the file of that branch, so fk01 tries the rule and the page together. No PR of its own in this repo: the page's PR names the branch.
+6. After "deploy": push the branch to main here, then merge the page's PR, then publish the page on claude.ai. The button on the site finds the new file by itself within minutes; the copy on claude.ai has it only after it is published again. The job is finished when both addresses tell the new rule.
 
 ## Different on purpose: do not level out
 - Only in the web file: plans (⚪), `approve task #12` with its three sites (the apps say "approve"), the tools to connect, how a reader keeps the file up ("หลังจากวันแรก", the words for Project instructions, the table "กฎที่เปลี่ยนเอง"; the apps have INSTALL.md and auto-update for that), the list of 9 things every app has (rules in both files: the two sites, the admin page, and what a guide looks like and how it is made; only the web file asks every app for a user guide), its messages and glossary, and one way of checking for every job.

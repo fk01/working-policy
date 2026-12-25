@@ -1,12 +1,10 @@
 # After every push: do the two policies still carry the same number? A red cross means that a rule was changed in one of them only (CLAUDE.md).
 name: check
-on:
-  push:
-    branches: [main]
+on: push
 permissions: {}
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       # the repo is public, so a plain clone is enough and there is no action whose version has to be kept up
-      - run: git clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" repo && python3 -I repo/check.py
+      - run: git clone -q --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" repo && python3 -I repo/check.py
