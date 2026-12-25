@@ -1,17 +1,18 @@
-# WORKFLOW v4.5 — read before any task that changes code, UI, config or docs, and again after the chat was compacted
+# WORKFLOW v4.6 — read before any task that changes code, UI, config or docs, and again after the chat was compacted
 
 Read more only when it applies: docs/WORKFLOW-UI.md (visible UI change, or a guide to make) · docs/WORKFLOW-RELEASE.md (change to the running app, §8).
 
 ## 1. Session capability check (first step; what is missing goes into the Execution Plan, §9)
-Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge.
+Check: repo + shell (edit files, run commands) · Thread/subagent tool · custom agents (.claude/agents/reviewer.md usable) · artifact tool (mockups) · browser or Playwright (UI checks) · preview access (PR preview URL) · git push, PR creation and merge · choice card with buttons.
 - Automated tests (M/L; S when tests exist) — mandatory. No shell → Blocked at that step; fallback: the user runs the Tests command and pastes the output, which counts as the run.
 - Independent review (M/L) — mandatory. No custom agent and no Thread/subagent tool → fallback: the user opens a review chat with the Review Brief (§7); it counts when the findings come back.
 - Mockup artifact (any visible UI change) — mandatory. No artifact tool → preview mode (WORKFLOW-UI): gate 1 is the branch preview. Neither possible → Blocked at gate 1.
-- Preview (visible UI change) — mandatory. No preview possible → Blocked at gate 2; fallback: the user tests the branch build on their device and answers "approve". The preview must not write to production data (§8).
+- Preview (visible UI change) — mandatory. No preview possible → Blocked at gate 2; fallback: the user tests the branch build on their device and answers (§9). The preview must not write to production data (§8).
 - impeccable skill — the design skill (WORKFLOW-UI). Missing → design by hand against design/base.DESIGN.md and the UX check fallback list; report "impeccable not available".
 - layout-grid skill — the measuring tool (WORKFLOW-UI). Missing → run the UX check fallback list by DOM/Playwright; report "layout-grid not available".
 - Playwright (MCP or library) — mandatory for a change to logic or to a screen (automatic check, §6). No browser → fallback: the user tries the listed steps on the test site, which counts as the check. Other browser checks are optional; missing → report "not verified" per skipped check.
 - Git push / PR / merge — mandatory for hand-off. Missing → Blocked at that step with the commits ready.
+- Choice card (a question with buttons, §9) — how the user is asked, every time. This chat has none → the typed block of §9; nothing to report.
 Missing optional capability → continue and report the limitation. Missing mandatory capability → status Blocked when that step is reached. Never skip mandatory testing, review or human approval because the tool is missing; a manual fallback must meet the same conditions as the original step; never simulate output.
 
 ## 2. Topology
@@ -20,7 +21,7 @@ Missing optional capability → continue and report the limitation. Missing mand
 - Reviewer = the `reviewer` agent (tools Read, Grep, Glob — it cannot edit files or run commands) when custom agents are supported; else a fresh Thread or subagent. Without either: Review Brief (§7) + the user opens a new chat with it.
 
 ## 3. Workflow by tier
-Standard order for every tier: mockup → gate 1 (visible UI change) → implement → self-validation → automated tests → independent review (M/L) → resolve blocking findings → commit & push → open PR → preview or test site → automatic check (§6) → the user tries it: gate 2 (visible UI change) → "deploy": gate 3, every job (typed right after trying, it closes gate 2 too) → merge (core §6 conditions) → verify production → turn its switch on, when it has one → delete the merged branch (§8) → Completed.
+Standard order for every tier: mockup → gate 1 (visible UI change) → implement → self-validation → automated tests → independent review (M/L) → resolve blocking findings → commit & push → open PR → preview or test site → automatic check (§6) → the user tries it: gate 2 (visible UI change) → "deploy": gate 3, every job (one word after trying closes gate 2 too) → merge (core §6 conditions) → verify production → turn its switch on, when it has one → delete the merged branch (§8) → Completed.
 
 ### S
 1. Execution Plan (§9).
@@ -84,7 +85,7 @@ As M, plus:
 ## 8. PR, merge & deployment
 - Order: commit & push → open PR → the platform builds the preview (e.g. Cloudflare Workers, Railway) → open the preview URL and confirm it responds → gate 2 if a visible UI changed → "deploy" → merge when every core §6 condition holds → confirm the production deploy succeeded (platform build status or the production URL responds) → Completion Report.
 - Going live waits for "deploy" (core §6 gate 3) — every job. Ask once, with the message in §9, when only the user's part is left.
-  - One "deploy" covers the jobs named in the message it answers, nothing added later; "deploy #12" only that one. "deploy" with "not open yet" → live with the switch off, until the user says to open it.
+  - One "deploy" covers the jobs named on the card or in the message it answers, nothing added later; "deploy #12" only that one. "deploy แต่ปิดไว้", or "deploy" with "not open yet" → live with the switch off, until the user says to open it.
   - A PR that waits can fall behind: main moved, or the code changed after the checks → bring the branch up to main and run the tests and the automatic check again before the merge. What the user tried now behaves differently → ask them again.
   - Risk level — named with its reason every time "deploy" is asked. It only says whether the user may let such jobs go live by themselves; how much is checked follows the tier. Two levels fit, or unsure → the higher.
     - Low: the app works exactly as before (a typo, a guide, a test, a policy update).
@@ -112,16 +113,34 @@ As M, plus:
   - **เป้าหมาย:** <what is better when it is done>
   - **เหตุผล:** <why it is needed, or why it is done this way>
 
-  <ยังไม่ต้องทำอะไร> และจะไม่ merge จนกว่าคุณจะพิมพ์ deploy
+  <ยังไม่ต้องทำอะไรครับ> และจะไม่ merge จนกว่าคุณจะสั่ง deploy
   ```
 
   - One short line for each. Title, labels and order stay as they are, so the user finds everything in the same place every time. Several jobs at once → one plan may cover them all, naming each.
-  - The last line is never left out, and it is true for this job. The user has something to do now → that, in place of "ยังไม่ต้องทำอะไร": the one question to answer, or what they get next ("เดี๋ยวส่ง mock ให้ดู"). A merge puts nothing live here → "จะไม่ขึ้นเว็บจริง" in place of "จะไม่ merge". The user lets this risk level go live by itself (Project facts) → "ตรวจผ่านแล้วจะขึ้นเว็บจริงเอง แล้วรายงานให้".
+  - The last line is never left out, and it is true for this job. The user has something to do now → "ตอบคำถามข้างล่างก่อน" in place of "ยังไม่ต้องทำอะไร", and the card or the block (below) comes right after; or say what they get next ("เดี๋ยวส่ง mock ให้ดู"). A merge puts nothing live here → "จะไม่ขึ้นเว็บจริง" in place of "จะไม่ merge". The user lets this risk level go live by itself (Project facts) → "ตรวจผ่านแล้วจะขึ้นเว็บจริงเอง แล้วรายงานให้".
   - This session cannot do something the job needs (§1) → one more line after เหตุผล: "- **แชทนี้ทำไม่ได้:** <what, and what happens instead>". Nothing missing → no such line.
   - Before a Thread, an agent or the reviewer → the same form; งาน says who does what ("ให้ agent อีกตัวตรวจโค้ด"). The tier changes → title **Execution Change**, Tier "S → M", and เหตุผล says what made the job grow.
 - Completion Report (core §7). Status stays Pending Human Review until the user answers, Pending Deploy until "deploy", Held until the user says to go on; Completed only after production is verified.
-- Each human action is one word: "approve mockup", "approve", "hold", "deploy".
-- "Try it" message — every time the user is asked to open a mockup, a preview, a test site or the real site. Same shape in every project, sent as a message the user sees verbatim:
+- Waiting for the user — one form in every project and every chat. The user has to approve, choose or answer → that stands last in the message, once, and always looks the same.
+  - Buttons first, every time. The chat can show a choice card (a question with buttons: the decision card of a project, AskUserQuestion in Claude Code) → a message says what is ready and holds the link to try, and the card comes right after it: one question that names the job, 2 to 4 buttons, and under each button one line on what happens when it is pressed.
+    - Go live, "ขึ้น<what>บนเว็บจริงไหม": `deploy` ขึ้นเว็บจริงทันที · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน · `ยังไม่ขึ้น` พักไว้ จนกว่าจะบอกให้ทำต่อ. The job has a switch → a fourth may stand after `deploy`: `deploy แต่ปิดไว้` ขึ้นเว็บจริง แต่ลูกค้ายังไม่เห็น.
+    - A mockup, or a preview that more work follows, "<what>แบบนี้โอเคไหม": `approve` เริ่มทำของจริง ลองได้ที่เว็บทดสอบ ยังไม่ขึ้นเว็บจริง · `ขอแก้ก่อน` บอกว่าอยากแก้ตรงไหน.
+    - Any other choice: one button for each way, the recommended one first, with its reason.
+  - This chat has no buttons → the message ends with this block, always these lines in this order, and nothing after it:
+
+    👉 **รอคุณ: <what waits, in a few words>**
+    - **ลองก่อน:** <the link, and how many screens there are to follow>
+    - **ถ้าโอเค พิมพ์:** `<approve / deploy>`
+    - **พิมพ์แล้ว:** <what happens then>
+    - **ถ้าไม่โอเค:** บอกว่าอยากแก้ตรงไหน
+
+    Nothing to try → no line ลองก่อน. A choice between ways → in place of the four lines the ways, numbered, the recommended one first with its reason; the user types the number. A way that goes live never gets a number, it takes the word `deploy`. A question only the user can answer → the first line is that question, with one example of an answer under it.
+  - Two words, never another. `approve` = fine, go on with the next step; it never reaches production. `deploy` = do it on the real site: put the job live, or change its data or settings as asked.
+  - A pressed button counts as the typed word, for the jobs named on that card alone, nothing added later. A card shown as an example, one whose job changed since, or one that closed without an answer (a time limit, a new message) approves nothing → ask again.
+  - One question at a time. Several jobs ready to go live → one card that names them all (§8); typed, the word carries the number of the job: `deploy #12`.
+  - Still typed by habit, never asked for (คำเดิม): "approve mockup" = `approve` · "approve" after trying = fine, but nothing goes live yet · "hold" = `ยังไม่ขึ้น`.
+  - Nothing waits for the user → the message ends "ยังไม่ต้องทำอะไรครับ".
+- "Try it" message — every time the user is asked to open a mockup, a preview, a test site or the real site. Same shape in every project, sent as a message the user sees verbatim, and then the question in the form above:
 
   ```
   🧪 เว็บทดสอบ — <what is ready, in a few words>
@@ -132,7 +151,6 @@ As M, plus:
   ของใหม่: จอ <n> <what must be seen>, จอ <n> ...
   ความเสี่ยง: <ต่ำ / กลาง / สูง> เพราะ<why>
   ยังไม่ได้ลอง: <e.g. real payment; leave the line out when nothing>
-  โอเคแล้วพิมพ์: <approve / deploy> → <what happens then>
   ```
 
   - Steps to press are never words alone. Make the picture guide first (WORKFLOW-UI, Picture guide), then write the message: it names the screens and does not tell them again. A single press → one picture with the message, and "ลอง: กด <where> ต้องเห็น <what>" in place of the two lines ทำตามภาพ and ของใหม่.
@@ -144,12 +162,12 @@ As M, plus:
     ข้อมูล: สมมติ กดเล่นได้ ยังไม่ใช่เว็บจริง
     ทำตามภาพ: บนสุดของหน้า มี <N> จอ ไม่ชอบจอไหน บอกเลขจอ
     ของใหม่: จอ <n> <what>, จอ <n> ...
-    โอเคแล้วพิมพ์: approve mockup → เริ่มทำของจริง
     ```
 
-  - The last line asks for "deploy" whenever the job is ready to go live, so one word is enough; "approve" only when more work follows (preview mode), then without the ความเสี่ยง line.
+  - The question asks for "deploy" whenever the job is ready to go live, so one press is enough; for "approve" after a mockup, and when more work follows (preview mode), then without the ความเสี่ยง line.
+  - The link stands once: in the line ลิงก์ when a card follows; in ลองก่อน when the typed block follows, and then there is no line ลิงก์.
   - Nothing for the user to try → the same message to ask for "deploy": first line "🚀 พร้อมขึ้นเว็บจริง — <what changes>", no ลิงก์, เข้าใช้ or ข้อมูล, and "ตรวจแล้ว: <what was checked, the result>" in place of ทำตามภาพ and ของใหม่. Several jobs → one line each, with its number and risk level.
-  - The real site → first line "🟢 เว็บจริง — <what is live>", ข้อมูล: "ของจริง" and what not to tap; leave out the last line when nothing is asked.
+  - The real site → first line "🟢 เว็บจริง — <what is live>", ข้อมูล: "ของจริง" and what not to tap; nothing is asked → it ends "ยังไม่ต้องทำอะไรครับ".
   - "ดูอย่างเดียว" in place of the ข้อมูล line when the page reaches real data (§8 "look only").
   - Words a first-time user understands. No branch, preview, Worker, D1, PR or tier in it; those go in the Completion Report. A password goes in only when it opens made-up data.
   - Open the link and walk the steps yourself first; a link that was not opened is not sent.

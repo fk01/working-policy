@@ -1,5 +1,13 @@
 # Working Policy — changes by version
 
+## 4.6 (2026-12-25)
+- core §7, WORKFLOW §9 (new): whenever the user has to approve, choose or answer, it looks the same in every project and chat, and it is the last thing in the message: a choice card with buttons, one question at a time, under each button what happens when it is pressed. Only where a chat has no buttons: one typed block, "👉 รอคุณ: …", always with the same lines. Nothing waits for the user → the message ends "ยังไม่ต้องทำอะไรครับ"
+- core §6, §7, WORKFLOW §9 (changed): two words in place of four. "approve" = fine, go on with the next step, it never reaches production ("approve mockup" is gone); "deploy" = go live, the one word asked for after trying. "hold" is now the button "ยังไม่ขึ้น". The old words still count when somebody types them, and are never asked for
+- core §7, WORKFLOW §8, §9, WORKFLOW-RELEASE (new): a pressed button counts as the typed word, for the jobs on that card alone; a card shown as an example, one whose job changed since, or one that closed without an answer approves nothing. A job with a switch may offer "deploy แต่ปิดไว้"
+- WORKFLOW §1 (new): the capability check also asks whether the chat can show buttons
+- WORKFLOW §9 (changed): the last line of the Execution Plan says "จนกว่าคุณจะสั่ง deploy" (pressed or typed); the "try it" messages no longer end with a word to type, the question follows them
+- WORKFLOW-UI (changed): the last box of a picture guide sends the user back to the chat to answer
+
 ## 4.5 (2026-12-25)
 - core §4, WORKFLOW §3, §9 (changed): the Execution Plan has one form in every project, the one the user picked: the title, then in Thai a line each for งาน, Tier, Model / Effort, เป้าหมาย and เหตุผล, and a last line that says what the user has to do now (mostly: nothing yet) and that nothing is merged before "deploy". Every job that changes something starts with it, S too (not a question that only needs an answer, nor bringing a broken production back); the form on one line is gone
 - WORKFLOW §1, §9 (changed): the result of the capability check stands in the plan only when something is missing
